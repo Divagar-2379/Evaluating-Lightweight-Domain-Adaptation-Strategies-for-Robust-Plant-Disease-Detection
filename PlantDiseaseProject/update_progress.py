@@ -11,16 +11,17 @@ import datetime
 import os
 import re
 
-# Log locations mapped to phases
+# Log locations mapped to phases relative to the script's directory
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PHASE_LOGS = {
-    1: "logs/phase1_initialization.log",
-    2: "logs/phase2_data_prep.log",
-    3: "logs/phase3_baseline_train.log",
-    4: "logs/phase4_domain_shift.log",
-    5: "logs/phase5_experiments.log",
-    6: "logs/phase6_testing.log",
-    7: "logs/phase7_stats_validation.log",
-    8: "logs/phase8_compilation.log"
+    1: os.path.join(SCRIPT_DIR, "logs/phase1_initialization.log"),
+    2: os.path.join(SCRIPT_DIR, "logs/phase2_data_prep.log"),
+    3: os.path.join(SCRIPT_DIR, "logs/phase3_baseline_train.log"),
+    4: os.path.join(SCRIPT_DIR, "logs/phase4_domain_shift.log"),
+    5: os.path.join(SCRIPT_DIR, "logs/phase5_experiments.log"),
+    6: os.path.join(SCRIPT_DIR, "logs/phase6_testing.log"),
+    7: os.path.join(SCRIPT_DIR, "logs/phase7_stats_validation.log"),
+    8: os.path.join(SCRIPT_DIR, "logs/phase8_compilation.log")
 }
 
 def get_current_timestamp():
@@ -34,9 +35,9 @@ def update_readme(phase_num, status):
     """
     Parses README.md and updates the status of the specified phase.
     """
-    readme_path = "README.md"
+    readme_path = os.path.join(SCRIPT_DIR, "../README.md")
     if not os.path.exists(readme_path):
-        print(f"Error: {readme_path} not found in the current directory.")
+        print(f"Error: {readme_path} not found.")
         return False
         
     with open(readme_path, "r", encoding="utf-8") as f:

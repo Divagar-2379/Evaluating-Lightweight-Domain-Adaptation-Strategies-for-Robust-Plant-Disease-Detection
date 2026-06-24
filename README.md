@@ -13,39 +13,44 @@ This repository contains the complete implementation, experimental evaluation fr
 
 ## 📂 Project Folder Structure
 ```
-PlantDiseaseProject/
-├── datasets/                   # Symlinks or local directories for dataset splits
-│   ├── PlantVillage/
-│   │   ├── train/              # 70% of source domain data (8 classes)
-│   │   ├── val/                # 15% of source domain data (8 classes)
-│   │   └── test/               # 15% of source domain data (8 classes)
-│   └── PlantDoc/
-│       └── test/               # 100% target domain data for testing (8 classes)
-├── models/                     # Saved weights (.pth) for each experimental phase
-│   ├── baseline/
-│   ├── augmentation/
-│   ├── finetune/
-│   ├── fmda/
-│   ├── msun/
-│   └── hybrid/
-├── results/                    # Generated tables, curves, heatmaps, and stats
-│   ├── confusion_matrices/
-│   ├── roc_curves/
-│   ├── gradcam/
-│   ├── metrics/
-│   └── comparison_tables/
-├── notebooks/                  # Jupyter notebooks for exploratory analysis and visualization
-├── src/                        # Core source code files
-│   ├── data_loader.py          # Data reading, split utilities, and PyTorch loaders
-│   ├── preprocessing.py        # Normalization, resizing, and domain augmentations
-│   ├── train.py                # Generic training loops, optimizers, and schedulers
-│   ├── evaluate.py             # Inference pipeline, latency profiling, metrics reporting
-│   ├── gradcam.py              # Visual explainability activation map generator
-│   └── utils.py                # Logging configurations, directory management, and statistical tests
-├── logs/                       # Folder where system and training execution logs are saved
-├── thesis_outputs/             # Folder containing compiled PDF reports and charts
+.
+├── .venv/                      # Python virtual environment (ignored in git)
+├── requirements.txt            # Python package dependencies
 ├── README.md                   # Project documentation and phase status tracker (this file)
-└── update_progress.py          # CLI utility to automatically advance and log project phases
+└── PlantDiseaseProject/        # Main project subdirectory
+    ├── datasets/               # Symlinks or local directories for dataset splits
+    │   ├── PlantVillage/
+    │   │   ├── train/          # 70% of source domain data (8 classes)
+    │   │   ├── val/            # 15% of source domain data (8 classes)
+    │   │   └── test/           # 15% of source domain data (8 classes)
+    │   └── PlantDoc/
+    │       └── test/           # 100% target domain data for testing (8 classes)
+    ├── models/                 # Saved weights (.pth) for each experimental phase
+    │   ├── baseline/
+    │   ├── augmentation/
+    │   ├── finetune/
+    │   ├── fmda/
+    │   ├── msun/
+    │   └── hybrid/
+    ├── results/                # Generated tables, curves, heatmaps, and stats
+    │   ├── confusion_matrices/
+    │   ├── roc_curves/
+    │   ├── gradcam/
+    │   ├── metrics/
+    │   └── comparison_tables/
+    ├── notebooks/              # Jupyter notebooks for exploratory analysis and visualization
+    ├── src/                    # Core source code files
+    │   ├── data_loader.py      # Data reading, split utilities, and PyTorch loaders
+    │   ├── preprocessing.py    # Normalization, resizing, and domain augmentations
+    │   ├── train.py            # Generic training loops, optimizers, and schedulers
+    │   ├── evaluate.py         # Inference pipeline, latency profiling, metrics reporting
+    │   ├── gradcam.py          # Visual explainability activation map generator
+    │   └── utils.py            # Logging configurations, directory management, and statistical tests
+    ├── logs/                   # Folder where system and training execution logs are saved
+    ├── thesis_outputs/         # Folder containing compiled PDF reports and charts
+    ├── generate_report.py      # Script to build dissertation evaluation plan PDF report
+    ├── download_datasets.py    # Script to download and structure the dataset
+    └── update_progress.py      # CLI utility to automatically advance and log project phases
 ```
 
 ---
@@ -54,7 +59,7 @@ PlantDiseaseProject/
 
 ### Phase 1: Environment & Workspace Initialization
 - **Status**: `[COMPLETED]`
-- **Updated At**: 2026-06-24T15:03:55+0530
+- **Updated At**: 2026-06-24T15:23:45+0530
 - **Description**: Setup directory trees, establish code structure placeholders, write the documentation, and install dependencies.
 - **Log Location**: `logs/phase1_initialization.log`
 
@@ -62,12 +67,13 @@ PlantDiseaseProject/
 
 ### Phase 2: Data Preprocessing & Validation
 - **Status**: `[IN_PROGRESS]`
-- **Updated At**: 2026-06-24T15:04:01+0530
+- **Updated At**: 2026-06-24T16:16:22+0530
 - **Description**: Configure image transformations, normalize source/target domains, crop leaves, and split datasets.
 - **Tasks**:
-  1. Build dataset loader classes in `src/data_loader.py` supporting `PlantVillage` and `PlantDoc`.
-  2. Implement standard preprocessing (resize to 224x224, normalization to ImageNet stats) in `src/preprocessing.py`.
-  3. Validate class balancing and write dataset audit log.
+  - [x] Download, filter, and structure the source (PlantVillage) and target (PlantDoc) dataset splits using `download_datasets.py`.
+  - [ ] Build dataset loader classes in `src/data_loader.py` supporting `PlantVillage` and `PlantDoc`.
+  - [ ] Implement standard preprocessing (resize to 224x224, normalization to ImageNet stats) in `src/preprocessing.py`.
+  - [x] Validate class balancing and write dataset audit log (completed via `exploratory_analysis.ipynb`).
 - **Log Location**: `logs/phase2_data_prep.log`
 
 ---

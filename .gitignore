@@ -1,0 +1,51 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Datasets (Large image folders)
+PlantDiseaseProject/datasets/
+datasets/
+PlantDiseaseProject/temp_downloads/
+temp_downloads/
+*.jpg
+*.jpeg
+*.png
+*.JPG
+*.JPEG
+*.PNG
+
+# Model Weights (Large binary files)
+PlantDiseaseProject/models/**/*.pth
+PlantDiseaseProject/models/**/*.pt
+models/
+
+# Results (Optional: keep results or ignore generated figures)
+# PlantDiseaseProject/results/
+
+# Temporary Scratch Files
+scratch/
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# macOS System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE Configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

@@ -1,0 +1,9 @@
+torch
+torchvision
+scipy
+scikit-learn
+opencv-python
+numpy
+matplotlib
+reportlab
+kaggle
