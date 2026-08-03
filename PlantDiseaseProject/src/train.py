@@ -26,23 +26,37 @@ except ImportError:
         from data_loader import get_dataloaders
         from utils import setup_logger
 
-def initialize_model(num_classes=8, freeze_features=True):
+def initialize_model(num_classes=8, freeze_features=True, unfreeze_from_block=None):
     """
     Initializes MobileNetV2 with pretrained weights and replaces the classifier head.
+    Supports partial unfreezing of the feature extractor.
     """
     # Initialize MobileNetV2 from torchvision
     model = mobilenet_v2(pretrained=True)
     
     # Freeze feature extraction layers
     if freeze_features:
+        if unfreeze_from_block is not None:
+            for idx, block in enumerate(model.features):
+                if idx < unfreeze_from_block:
+                    for param in block.parameters():
+                        param.requires_grad = False
+                else:
+                    for param in block.parameters():
+                        param.requires_grad = True
+        else:
+            for param in model.features.parameters():
+                param.requires_grad = False
+    else:
         for param in model.features.parameters():
-            param.requires_grad = False
+            param.requires_grad = True
             
     # Replace final classifier layer
     in_features = model.classifier[1].in_features
     model.classifier[1] = nn.Linear(in_features, num_classes)
     
     return model
+
 
 def train_one_epoch(model, dataloader, criterion, optimizer, device):
     """

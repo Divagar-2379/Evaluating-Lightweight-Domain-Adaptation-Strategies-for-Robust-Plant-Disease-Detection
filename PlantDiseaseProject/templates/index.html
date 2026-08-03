@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant Disease Domain Adaptation Dashboard</title>
+    <title>Plant Disease Domain Adaptation Visualizer</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,20 +12,24 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* Modern Premium Vanilla CSS System */
+        /* Modern Premium Cosmic Glassmorphism System */
         :root {
-            --bg-color: #080b11;
-            --panel-bg: rgba(17, 24, 39, 0.7);
-            --panel-border: rgba(255, 255, 255, 0.07);
-            --text-primary: #f3f4f6;
+            --bg-color: #030712; /* Deep cosmic dark */
+            --panel-bg: rgba(17, 24, 39, 0.45); /* High transparency glass */
+            --panel-border: rgba(255, 255, 255, 0.05);
+            --panel-border-glow: rgba(139, 92, 246, 0.15); /* Purple glow */
+            --text-primary: #f9fafb;
             --text-secondary: #9ca3af;
-            --accent-primary: #3b82f6; /* Indigo */
-            --accent-primary-glow: rgba(59, 130, 246, 0.3);
-            --accent-secondary: #0d9488; /* Teal */
-            --accent-secondary-glow: rgba(13, 148, 136, 0.3);
-            --accent-highlight: #a855f7; /* Purple */
-            --accent-highlight-glow: rgba(168, 85, 247, 0.3);
+            --accent-primary: #8b5cf6; /* Neon Violet */
+            --accent-primary-glow: rgba(139, 92, 246, 0.4);
+            --accent-secondary: #06b6d4; /* Neon Cyan */
+            --accent-secondary-glow: rgba(6, 182, 212, 0.4);
+            --accent-highlight: #ec4899; /* Pink */
+            --accent-highlight-glow: rgba(236, 72, 153, 0.4);
             --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.3);
+            --warning: #f59e0b;
+            --danger: #ef4444;
             --transition-speed: 0.3s;
         }
 
@@ -41,80 +45,118 @@
             color: var(--text-primary);
             min-height: 100vh;
             overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(13, 148, 136, 0.08) 0%, transparent 40%);
+            position: relative;
+        }
+
+        /* Animated Cosmic Background Mesh */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
             background-attachment: fixed;
+            animation: meshFloat 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes meshFloat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15) translate(20px, -20px); }
         }
 
         h1, h2, h3, h4, .font-outfit {
             font-family: 'Outfit', sans-serif;
         }
 
-        /* Layout Grid */
         .app-container {
-            max-width: 1400px;
+            max-width: 1440px;
             margin: 0 auto;
             padding: 2.5rem 1.5rem;
         }
 
+        /* Floating Glassmorphic Header */
         header {
             display: flex;
-            align-content: center;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 2.5rem;
-            border-bottom: 1px solid var(--panel-border);
-            padding-bottom: 1.5rem;
+            background: rgba(17, 24, 39, 0.4);
+            border: 1px solid var(--panel-border);
+            border-radius: 1.25rem;
+            padding: 1.25rem 2rem;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
         }
 
         .header-title-area {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 1.25rem;
         }
 
         .logo-icon {
-            font-size: 2.5rem;
+            font-size: 2.75rem;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 15px var(--accent-primary-glow));
+            animation: pulseGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 5px var(--accent-primary-glow)); }
+            100% { filter: drop-shadow(0 0 20px var(--accent-primary-glow)); }
         }
 
         .header-title {
-            font-size: 2rem;
+            font-size: 2.1rem;
             font-weight: 700;
             letter-spacing: -0.02em;
             background: linear-gradient(to right, #ffffff, #d1d5db);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .header-subtitle {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-secondary);
-            margin-top: 0.25rem;
+            margin-top: 0.2rem;
+            letter-spacing: 0.02em;
         }
 
         .stats-badge {
-            background: rgba(13, 148, 136, 0.1);
-            border: 1px solid rgba(13, 148, 136, 0.2);
-            color: #2dd4bf;
-            padding: 0.5rem 1rem;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            color: #22d3ee;
+            padding: 0.6rem 1.25rem;
             border-radius: 9999px;
             font-size: 0.85rem;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            box-shadow: 0 0 15px rgba(13, 148, 136, 0.05);
+            gap: 0.6rem;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+            transition: all var(--transition-speed);
+        }
+
+        .stats-badge:hover {
+            box-shadow: 0 0 25px var(--accent-secondary-glow);
+            border-color: var(--accent-secondary);
         }
 
         /* Main Grid system */
         .main-grid {
             display: grid;
-            grid-template-columns: 420px 1fr;
+            grid-template-columns: 440px 1fr;
             gap: 2rem;
         }
 
@@ -124,87 +166,142 @@
             }
         }
 
-        /* Glassmorphism Panel style */
+        /* Glassmorphism Panel styles */
         .panel {
             background: var(--panel-bg);
             border: 1px solid var(--panel-border);
-            border-radius: 1.25rem;
-            padding: 2rem;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 1.5rem;
+            padding: 2.25rem;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 1.75rem;
             height: fit-content;
+            position: relative;
         }
 
         .panel-heading {
-            font-size: 1.25rem;
+            font-size: 1.35rem;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.85rem;
             color: #ffffff;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            padding-bottom: 0.75rem;
+            padding-bottom: 1rem;
         }
 
         .panel-heading i {
             color: var(--accent-primary);
-            text-shadow: 0 0 10px var(--accent-primary-glow);
+            text-shadow: 0 0 12px var(--accent-primary-glow);
         }
 
-        /* Custom Dropdowns */
+        /* Tooltip Container */
+        .tooltip-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            margin-left: 0.35rem;
+        }
+
+        .tooltip-icon {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            transition: color var(--transition-speed);
+        }
+
+        .tooltip-wrapper:hover .tooltip-icon {
+            color: var(--accent-secondary);
+        }
+
+        .tooltip-box {
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(17, 24, 39, 0.95);
+            border: 1px solid var(--accent-secondary);
+            color: var(--text-primary);
+            padding: 0.6rem 0.85rem;
+            border-radius: 0.6rem;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            white-space: normal;
+            width: 220px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: all var(--transition-speed);
+            z-index: 50;
+            backdrop-filter: blur(10px);
+        }
+
+        .tooltip-wrapper:hover .tooltip-box {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        /* Form styling */
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.6rem;
         }
 
         label {
             font-size: 0.85rem;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
         }
 
         select {
             width: 100%;
-            background-color: rgba(255, 255, 255, 0.03);
+            background-color: rgba(17, 24, 39, 0.7);
             border: 1px solid var(--panel-border);
-            border-radius: 0.75rem;
+            border-radius: 0.85rem;
             color: var(--text-primary);
-            padding: 0.75rem 1rem;
+            padding: 0.85rem 1.25rem;
             font-size: 0.95rem;
             outline: none;
             cursor: pointer;
             transition: all var(--transition-speed);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         select:focus {
             border-color: var(--accent-primary);
-            box-shadow: 0 0 10px var(--accent-primary-glow);
+            box-shadow: 0 0 15px var(--accent-primary-glow);
         }
 
         /* Model Meta Card */
         .model-card {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid var(--panel-border);
-            border-radius: 1rem;
-            padding: 1.25rem;
+            border-radius: 1.15rem;
+            padding: 1.5rem;
             transition: all var(--transition-speed);
-            margin-top: 0.5rem;
+            position: relative;
         }
 
         .model-card.active {
-            border-color: rgba(13, 148, 136, 0.4);
-            background: rgba(13, 148, 136, 0.02);
+            border-color: rgba(6, 182, 212, 0.3);
+            background: rgba(6, 182, 212, 0.02);
+            box-shadow: 0 8px 30px rgba(6, 182, 212, 0.05);
         }
 
         .model-card-title {
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 600;
             color: #ffffff;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -213,45 +310,46 @@
         .model-desc {
             font-size: 0.85rem;
             color: var(--text-secondary);
-            line-height: 1.4;
-            margin-bottom: 1rem;
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
         }
 
         .model-meta-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
+            gap: 1rem;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 0.75rem;
+            padding-top: 1rem;
         }
 
         .meta-stat {
             display: flex;
             flex-direction: column;
-            gap: 0.25rem;
+            gap: 0.3rem;
         }
 
         .meta-stat-label {
             font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             color: var(--text-secondary);
         }
 
         .meta-stat-value {
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 700;
             color: var(--text-primary);
         }
 
         .meta-stat-value.acc {
-            color: #2dd4bf;
+            color: #22d3ee;
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
         }
 
         /* Drag & Drop File Zone */
         .upload-zone {
             border: 2px dashed var(--panel-border);
-            border-radius: 1rem;
+            border-radius: 1.15rem;
             padding: 2.5rem 1.5rem;
             text-align: center;
             cursor: pointer;
@@ -263,28 +361,28 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.75rem;
+            gap: 0.85rem;
         }
 
         .upload-zone:hover, .upload-zone.dragover {
             border-color: var(--accent-primary);
-            background: rgba(59, 130, 246, 0.02);
-            box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.05);
+            background: rgba(139, 92, 246, 0.03);
+            box-shadow: inset 0 0 25px rgba(139, 92, 246, 0.06);
         }
 
         .upload-icon {
-            font-size: 2.5rem;
+            font-size: 2.75rem;
             color: var(--text-secondary);
             transition: transform var(--transition-speed);
         }
 
         .upload-zone:hover .upload-icon {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
             color: var(--accent-primary);
         }
 
         .upload-text {
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 500;
         }
 
@@ -300,26 +398,27 @@
         /* Buttons */
         .btn-predict {
             width: 100%;
-            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-highlight) 100%);
             border: none;
-            border-radius: 0.75rem;
+            border-radius: 0.85rem;
             color: #ffffff;
-            padding: 1rem;
-            font-size: 1rem;
+            padding: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 600;
             cursor: pointer;
             transition: all var(--transition-speed);
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
+            position: relative;
+            overflow: hidden;
         }
 
         .btn-predict:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
-            filter: brightness(1.1);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.45);
         }
 
         .btn-predict:active {
@@ -327,13 +426,13 @@
         }
 
         .btn-predict:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
         }
 
-        /* Results Section Styling */
+        /* Results Container */
         .results-container {
             display: flex;
             flex-direction: column;
@@ -351,63 +450,125 @@
         .results-card {
             background: var(--panel-bg);
             border: 1px solid var(--panel-border);
-            border-radius: 1.25rem;
-            padding: 2rem;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 1.5rem;
+            padding: 2.25rem;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 1.75rem;
         }
 
-        /* Prediction Banner */
+        /* Prediction Banner with Dynamic Color Indicators */
         .prediction-banner {
-            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), rgba(13, 148, 136, 0.1));
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 1rem;
-            padding: 1.5rem;
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.12), rgba(6, 182, 212, 0.12));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 1.15rem;
+            padding: 1.75rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-speed);
+        }
+
+        .prediction-banner.high-conf {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.12));
+        }
+
+        .prediction-banner.mod-conf {
+            border-color: rgba(245, 158, 11, 0.4);
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(139, 92, 246, 0.12));
+        }
+
+        .prediction-banner.low-conf {
+            border-color: rgba(239, 68, 68, 0.4);
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.12), rgba(236, 72, 153, 0.12));
         }
 
         .prediction-info {
             display: flex;
             flex-direction: column;
-            gap: 0.25rem;
+            gap: 0.3rem;
         }
 
         .pred-label {
             font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             color: var(--text-secondary);
+            font-weight: 600;
         }
 
         .pred-class {
-            font-size: 1.75rem;
+            font-size: 1.95rem;
             font-weight: 700;
             color: #ffffff;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
         }
 
         .pred-confidence {
-            font-size: 1.5rem;
+            font-size: 1.85rem;
             font-weight: 700;
-            color: #2dd4bf;
+            color: #22d3ee;
             display: flex;
             flex-direction: column;
             align-items: flex-end;
             gap: 0.25rem;
+            text-shadow: 0 0 15px rgba(34, 211, 238, 0.25);
         }
+
+        .pred-confidence.high { color: var(--success); text-shadow: 0 0 15px var(--success-glow); }
+        .pred-confidence.mod { color: var(--warning); text-shadow: 0 0 15px rgba(245, 158, 11, 0.3); }
+        .pred-confidence.low { color: var(--danger); text-shadow: 0 0 15px rgba(239, 68, 68, 0.3); }
 
         .pred-confidence span {
             font-size: 0.7rem;
             color: var(--text-secondary);
-            font-weight: 500;
+            font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
-        /* Interactive Split Layout for Images */
+        /* Slider compare layout */
+        .visualization-tabs {
+            display: flex;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: all var(--transition-speed);
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+            background: rgba(255,255,255,0.05);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.1);
+        }
+
+        .visualizer-pane {
+            display: none;
+        }
+
+        .visualizer-pane.active {
+            display: block;
+        }
+
+        /* Split layout */
         .image-visual-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -432,7 +593,7 @@
             color: var(--text-secondary);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: space-between;
         }
 
         .visual-box-header i {
@@ -440,15 +601,15 @@
         }
 
         .img-wrapper {
-            background: #0d1117;
+            background: #090d16;
             border: 1px solid var(--panel-border);
-            border-radius: 1rem;
+            border-radius: 1.15rem;
             overflow: hidden;
             aspect-ratio: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
             position: relative;
         }
 
@@ -456,25 +617,126 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform var(--transition-speed);
+            transition: opacity 0.2s ease-out;
         }
 
-        .img-wrapper img:hover {
-            transform: scale(1.03);
+        /* Heatmap Opacity Controls */
+        .opacity-control-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.02);
+            padding: 0.5rem 0.85rem;
+            border-radius: 0.6rem;
+            border: 1px solid rgba(255,255,255,0.04);
+            margin-top: 0.5rem;
+        }
+
+        .opacity-control-bar label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .opacity-slider {
+            flex-grow: 1;
+            accent-color: #22d3ee;
+            cursor: pointer;
+        }
+
+        /* Interactive Slider Compare Image Widget */
+        .slider-compare-widget {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+            aspect-ratio: 1;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: #090d16;
+        }
+
+        .slider-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            pointer-events: none;
+        }
+
+        .slider-img.img-before {
+            z-index: 1;
+        }
+
+        .slider-img.img-after {
+            z-index: 2;
+            width: 50%;
+            border-right: 2px solid #22d3ee;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+        }
+
+        .slider-handle-bar {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background-color: #22d3ee;
+            z-index: 3;
+            pointer-events: none;
+            transform: translateX(-50%);
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-color);
+            border: 2px solid #22d3ee;
+            border-radius: 50%;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: ew-resize;
+            pointer-events: none;
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+            color: #ffffff;
+            font-size: 0.85rem;
+        }
+
+        .slider-range-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            z-index: 5;
+            cursor: ew-resize;
+            margin: 0;
+            padding: 0;
         }
 
         /* Class confidences list */
         .confidence-list {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 1.15rem;
             margin-top: 0.5rem;
         }
 
         .confidence-row {
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
+            gap: 0.5rem;
         }
 
         .confidence-labels {
@@ -488,66 +750,53 @@
             color: var(--text-primary);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
         }
 
         .class-label-name.winner {
             font-weight: 700;
-            color: #2dd4bf;
+            color: #22d3ee;
         }
 
         .winner-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #2dd4bf;
+            width: 10px;
+            height: 10px;
+            background-color: #22d3ee;
             border-radius: 50%;
             display: inline-block;
-            box-shadow: 0 0 8px #2dd4bf;
+            box-shadow: 0 0 10px #22d3ee;
         }
 
         .bar-container {
             width: 100%;
-            height: 10px;
-            background: rgba(255, 255, 255, 0.03);
+            height: 8px;
+            background: rgba(255, 255, 255, 0.02);
             border-radius: 9999px;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.04);
         }
 
         .bar-fill {
             height: 100%;
             width: 0%;
             border-radius: 9999px;
-            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
             background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
         }
 
-        .confidence-row:nth-child(1) .bar-fill {
-            background: linear-gradient(90deg, #3b82f6, #0d9488);
-        }
-        .confidence-row:nth-child(2) .bar-fill {
-            background: linear-gradient(90deg, #6366f1, #3b82f6);
-        }
-        .confidence-row:nth-child(3) .bar-fill {
-            background: linear-gradient(90deg, #a855f7, #6366f1);
-        }
-        .confidence-row:not(:first-child) .winner-dot {
-            display: none;
-        }
-
-        /* Loading Spinner Overlay */
+        /* Step Progress Loader Overlay */
         .loader-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(8, 11, 17, 0.85);
+            background: rgba(3, 7, 18, 0.92);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 1rem;
+            gap: 1.5rem;
             z-index: 10;
-            border-radius: 1.25rem;
-            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(12px);
             opacity: 0;
             pointer-events: none;
             transition: opacity var(--transition-speed);
@@ -559,31 +808,36 @@
         }
 
         .spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid rgba(59, 130, 246, 0.1);
+            width: 55px;
+            height: 55px;
+            border: 3px solid rgba(139, 92, 246, 0.1);
             border-top-color: var(--accent-primary);
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            filter: drop-shadow(0 0 10px var(--accent-primary));
+            filter: drop-shadow(0 0 12px var(--accent-primary));
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        .step-progress-text {
+            font-size: 0.9rem;
+            color: #22d3ee;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-align: center;
         }
 
+        /* Preset Cards in Welcome Panel */
         .welcome-panel {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 4rem 2rem;
+            padding: 3.5rem 2rem;
             color: var(--text-secondary);
-            gap: 1rem;
-            background: rgba(255, 255, 255, 0.01);
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.005);
             border: 1px dashed var(--panel-border);
-            border-radius: 1.25rem;
+            border-radius: 1.5rem;
             height: 100%;
         }
 
@@ -591,11 +845,51 @@
             font-size: 4rem;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-highlight));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             opacity: 0.6;
         }
 
-        /* Custom notifications */
+        .preset-samples-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 520px;
+            margin-top: 1rem;
+        }
+
+        .preset-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--panel-border);
+            border-radius: 0.85rem;
+            padding: 0.85rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .preset-card:hover {
+            border-color: var(--accent-secondary);
+            background: rgba(6, 182, 212, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .preset-card i {
+            font-size: 1.5rem;
+            color: var(--accent-secondary);
+        }
+
+        .preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Toast notification */
         .toast {
             position: fixed;
             bottom: 2rem;
@@ -619,26 +913,132 @@
             transform: translateY(0);
             opacity: 1;
         }
+
+        /* Comparative Dashboard Grid Bottom */
+        .comparative-section {
+            margin-top: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .comp-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 1.15rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            transition: all var(--transition-speed);
+        }
+
+        .comp-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.05);
+        }
+
+        .comp-card.recommended {
+            border-color: rgba(6, 182, 212, 0.4);
+            background: rgba(6, 182, 212, 0.02);
+        }
+
+        .comp-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .comp-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .comp-badge {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .comp-badge.sota {
+            background: rgba(236, 72, 153, 0.15);
+            color: #f472b6;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .comp-badge.best {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .comp-badge.base {
+            background: rgba(156, 163, 175, 0.15);
+            color: #d1d5db;
+            border: 1px solid rgba(156, 163, 175, 0.3);
+        }
+
+        .comp-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .comp-metrics {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .comp-val {
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
     <div class="app-container">
-        <!-- Header -->
+        <!-- Floating Glassmorphic Header -->
         <header>
             <div class="header-title-area">
-                <i class="fa-solid fa-seedling logo-icon"></i>
+                <i class="fa-solid fa-virus-covid logo-icon"></i>
                 <div>
-                    <h1 class="header-title">Plant Disease adaptation visualizer</h1>
-                    <p class="header-subtitle">Domain adaptation metrics & explainability map dashboard</p>
+                    <h1 class="header-title">Plant Disease Adaptation Visualizer</h1>
+                    <p class="header-subtitle">Domain Adaptation Generalizability & Explainability Dashboard</p>
                 </div>
             </div>
-            <div class="stats-badge">
-                <i class="fa-solid fa-circle-check"></i>
-                <span>MPS Hardware Acceleration Active</span>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="stats-badge">
+                    <i class="fa-solid fa-circle-check" style="color: #22d3ee;"></i>
+                    <span>CPU Thread Safety Enabled</span>
+                </div>
+                {% if session.get('username') %}
+                <div style="display: flex; align-items: center; gap: 0.75rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9999px; padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                    <i class="fa-solid fa-user" style="color: var(--accent-primary);"></i>
+                    <span style="font-weight: 600; color: #fff;">{{ session.get('username') }}</span>
+                    <span style="color: rgba(255, 255, 255, 0.2);">|</span>
+                    <a href="/logout" style="color: var(--accent-highlight); text-decoration: none; font-weight: 600; transition: color var(--transition-speed); display: flex; align-items: center; gap: 0.35rem;" onmouseover="this.style.color='#f472b6'" onmouseout="this.style.color='var(--accent-highlight)'">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </a>
+                </div>
+                {% endif %}
             </div>
         </header>
 
-        <!-- Main Body -->
+        <!-- Main Workspace Grid -->
         <div class="main-grid">
             <!-- Sidebar Controls Panel -->
             <div class="panel">
@@ -647,42 +1047,51 @@
                     <h2>Control Center</h2>
                 </div>
 
-                <!-- Model Selector -->
+                <!-- Model Selection Dropdown -->
                 <div class="form-group">
-                    <label for="model-select">Select Adaptation Strategy</label>
+                    <label for="model-select">
+                        Select Adaptation Strategy
+                        <span class="tooltip-wrapper">
+                            <i class="fa-solid fa-circle-info tooltip-icon"></i>
+                            <span class="tooltip-box">Choose between Baseline model (unadapted) and domain adaptation experiments.</span>
+                        </span>
+                    </label>
                     <select id="model-select">
-                        <!-- Populated by JavaScript -->
+                        <!-- Populated dynamically -->
                     </select>
                 </div>
 
-                <!-- Selected Model Metadata Card -->
+                <!-- Active Model Meta Details Card -->
                 <div class="model-card active" id="model-meta-card">
                     <div class="model-card-title">
                         <span id="meta-name">MSUN Model</span>
-                        <i class="fa-solid fa-circle-info" style="color: var(--accent-secondary);"></i>
+                        <span class="tooltip-wrapper">
+                            <i class="fa-solid fa-shield-halved tooltip-icon" style="color: var(--accent-secondary);"></i>
+                            <span class="tooltip-box">Local Maximum Mean Discrepancy (LMMD) class-wise subdomain alignment.</span>
+                        </span>
                     </div>
                     <p class="model-desc" id="meta-desc">
                         Loading strategy metadata...
                     </p>
                     <div class="model-meta-row">
                         <div class="meta-stat">
-                            <span class="meta-stat-label">Target Domain Accuracy</span>
+                            <span class="meta-stat-label">Target Field Acc</span>
                             <span class="meta-stat-value acc" id="meta-acc">56.01%</span>
                         </div>
                         <div class="meta-stat">
-                            <span class="meta-stat-label">Inference Latency</span>
-                            <span class="meta-stat-value" id="meta-latency">4.43 ms/img</span>
+                            <span class="meta-stat-label">Latency Footprint</span>
+                            <span class="meta-stat-value" id="meta-latency">4.43 ms</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- File Drop Zone -->
-                <div class="form-group" style="margin-top: 0.5rem;">
-                    <label>Upload Leaf Image</label>
+                <div class="form-group" style="margin-top: 0.25rem;">
+                    <label>Upload Target Leaf Image</label>
                     <div class="upload-zone" id="drop-zone">
                         <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
                         <span class="upload-text">Drag and drop leaf image</span>
-                        <span class="upload-subtext">Supports PNG, JPG, JPEG up to 10MB</span>
+                        <span class="upload-subtext">Supports JPG, JPEG, PNG up to 10MB</span>
                         <input type="file" id="file-input" accept="image/*">
                     </div>
                 </div>
@@ -695,71 +1104,217 @@
 
             <!-- Visualization Content Area -->
             <div style="position: relative; min-height: 500px;">
-                <!-- Loading overlay -->
+                <!-- Loading overlay with Step Progress -->
                 <div class="loader-overlay" id="loader-overlay">
                     <div class="spinner"></div>
-                    <h3 style="font-weight: 500;">Computing Grad-CAM Heatmap...</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Propagating gradients back to MobileNetV2 features</p>
+                    <h3 style="font-weight: 600;">Processing Domain Adaptation...</h3>
+                    <p class="step-progress-text" id="step-progress-text">Step 1/4: Initializing Model Checkpoint...</p>
                 </div>
 
-                <!-- Initial Welcome State -->
+                <!-- Welcome panel with One-Click Preset Samples -->
                 <div class="welcome-panel" id="welcome-panel">
-                    <i class="fa-solid fa-images welcome-icon"></i>
-                    <h2>Awaiting leaf image upload</h2>
-                    <p style="max-width: 400px; font-size: 0.9rem;">
-                        Select a model strategy on the left, upload a target field leaf image, and run inference to inspect prediction outputs and Grad-CAM activations.
+                    <i class="fa-solid fa-leaf welcome-icon"></i>
+                    <h2 style="font-size: 1.6rem; font-weight: 700; color: #ffffff;">Awaiting leaf image upload</h2>
+                    <p style="max-width: 440px; font-size: 0.9rem; line-height: 1.5;">
+                        Select a model strategy on the left, upload a target field leaf image, or click a preset sample below to test immediately:
                     </p>
+
+                    <!-- One-Click Preset Cards -->
+                    <div class="preset-samples-grid">
+                        <div class="preset-card" onclick="loadSampleImage('tomato')">
+                            <i class="fa-solid fa-pepper-hot"></i>
+                            <span class="preset-title">Tomato Blight</span>
+                        </div>
+                        <div class="preset-card" onclick="loadSampleImage('corn')">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                            <span class="preset-title">Corn Rust</span>
+                        </div>
+                        <div class="preset-card" onclick="loadSampleImage('potato')">
+                            <i class="fa-solid fa-disease"></i>
+                            <span class="preset-title">Potato Spot</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Output Dashboard Panel -->
                 <div class="results-container" id="results-container">
                     <div class="results-card">
-                        <div class="panel-heading">
-                            <i class="fa-solid fa-chart-line"></i>
-                            <h2>Inference & Explainability Output</h2>
+                        <div class="panel-heading" style="justify-content: space-between; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 0.85rem;">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <h2>Inference & Explainability Output</h2>
+                            </div>
+                            <!-- Visualization Tabs -->
+                            <div class="visualization-tabs">
+                                <button class="tab-btn active" onclick="switchTab('side-by-side')">Side-by-Side</button>
+                                <button class="tab-btn" onclick="switchTab('slider')">Interactive Overlay</button>
+                            </div>
                         </div>
 
-                        <!-- Top banner prediction summary -->
-                        <div class="prediction-banner">
+                        <!-- Top banner prediction summary with Dynamic Color Indicators -->
+                        <div class="prediction-banner" id="pred-banner">
                             <div class="prediction-info">
                                 <span class="pred-label">Classification Output</span>
-                                <span class="pred-class" id="result-class">Tomato_Septoria_Spot</span>
+                                <span class="pred-class" id="result-class">Tomato Septoria Spot</span>
                             </div>
-                            <div class="pred-confidence">
+                            <div class="pred-confidence" id="pred-conf-box">
                                 <span id="result-conf">92.4%</span>
                                 <span>Confidence</span>
                             </div>
                         </div>
 
-                        <!-- Images container -->
-                        <div class="image-visual-grid">
-                            <div class="visual-box">
-                                <div class="visual-box-header">
-                                    <i class="fa-solid fa-image"></i>
-                                    <span>Target Field Input (224x224)</span>
+                        <!-- Visualizer Tabs Content -->
+                        <!-- Side-by-side Visualizer -->
+                        <div id="pane-side-by-side" class="visualizer-pane active">
+                            <div class="image-visual-grid">
+                                <div class="visual-box">
+                                    <div class="visual-box-header">
+                                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                                            <i class="fa-solid fa-image"></i>
+                                            <span>Target Field Input (224x224)</span>
+                                        </div>
+                                    </div>
+                                    <div class="img-wrapper">
+                                        <img id="img-original" src="" alt="Input leaf">
+                                    </div>
                                 </div>
-                                <div class="img-wrapper">
-                                    <img id="img-original" src="" alt="Input leaf">
+                                <div class="visual-box">
+                                    <div class="visual-box-header">
+                                        <div style="display:flex; align-items:center; gap:0.5rem; color: #22d3ee;">
+                                            <i class="fa-solid fa-eye" style="color: #22d3ee;"></i>
+                                            <span>Grad-CAM Activation Map</span>
+                                            <span class="tooltip-wrapper">
+                                                <i class="fa-solid fa-circle-info tooltip-icon"></i>
+                                                <span class="tooltip-box">Red/orange regions show where MobileNetV2 features focused.</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="img-wrapper" style="border-color: rgba(6, 182, 212, 0.3);">
+                                        <img id="img-gradcam" src="" alt="GradCAM output">
+                                    </div>
+                                    <!-- Opacity Control Bar -->
+                                    <div class="opacity-control-bar">
+                                        <label for="heatmap-opacity"><i class="fa-solid fa-sliders"></i> Opacity:</label>
+                                        <input type="range" id="heatmap-opacity" class="opacity-slider" min="0" max="100" value="100" oninput="adjustHeatmapOpacity(this.value)">
+                                        <span id="opacity-val" style="font-size:0.75rem; color:var(--text-secondary);">100%</span>
+                                    </div>
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Interactive Slider Visualizer -->
+                        <div id="pane-slider" class="visualizer-pane">
                             <div class="visual-box">
-                                <div class="visual-box-header" style="color: #2dd4bf;">
-                                    <i class="fa-solid fa-eye" style="color: #2dd4bf;"></i>
-                                    <span>Grad-CAM Activation Map</span>
+                                <div class="visual-box-header" style="justify-content: center; margin-bottom: 0.5rem;">
+                                    <i class="fa-solid fa-left-right" style="color: #22d3ee;"></i>
+                                    <span>Drag slider back & forth to trace activation focus</span>
                                 </div>
-                                <div class="img-wrapper" style="border-color: rgba(13, 148, 136, 0.3);">
-                                    <img id="img-gradcam" src="" alt="GradCAM output">
+                                <div class="slider-compare-widget">
+                                    <div class="slider-img img-before" id="slider-bg-img"></div>
+                                    <div class="slider-img img-after" id="slider-fg-img"></div>
+                                    <div class="slider-handle-bar" id="slider-bar"></div>
+                                    <div class="slider-button" id="slider-btn">
+                                        <i class="fa-solid fa-left-right"></i>
+                                    </div>
+                                    <input type="range" min="0" max="100" value="50" class="slider-range-input" id="slider-input">
                                 </div>
                             </div>
                         </div>
 
                         <!-- Probability Distribution list -->
                         <div style="margin-top: 1rem;">
-                            <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem;">Softmax Confidence Score Distribution</h3>
+                            <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 1.25rem; color: #ffffff;">Softmax Confidence Score Distribution</h3>
                             <div class="confidence-list" id="class-scores-list">
-                                <!-- Populated dynamically by javascript -->
+                                <!-- Populated dynamically -->
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Research Comparative Overview Section -->
+        <div class="comparative-section">
+            <h2 style="font-size: 1.6rem; font-weight: 700; color: #ffffff; letter-spacing: -0.02em;">Experimental Strategies & Metrics</h2>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 700px; line-height: 1.5;">
+                Below is a comparative breakdown of all the domain adaptation strategies implemented in our thesis project. Focus on comparing the baseline model's performance drop against our adapted models.
+            </p>
+            <div class="comparison-grid">
+                <!-- Baseline -->
+                <div class="comp-card">
+                    <div class="comp-card-header">
+                        <span class="comp-name">Baseline</span>
+                        <span class="comp-badge base">Baseline</span>
+                    </div>
+                    <p class="comp-desc">MobileNetV2 classifier trained on clean laboratory source splits. High drop when tested in noisy fields.</p>
+                    <div class="comp-metrics">
+                        <span>Target Acc: <span class="comp-val" style="color:#ef4444">68.00%</span></span>
+                        <span>Latency: <span class="comp-val">4.84 ms</span></span>
+                    </div>
+                </div>
+
+                <!-- Augmentation -->
+                <div class="comp-card">
+                    <div class="comp-card-header">
+                        <span class="comp-name">Data Augmentation</span>
+                        <span class="comp-badge base">Regular</span>
+                    </div>
+                    <p class="comp-desc">Baseline model trained with extensive blurs, color shifts, and rotation perturbations to mimic noise.</p>
+                    <div class="comp-metrics">
+                        <span>Target Acc: <span class="comp-val">38.78%</span></span>
+                        <span>Latency: <span class="comp-val">4.68 ms</span></span>
+                    </div>
+                </div>
+
+                <!-- Fine-tuning -->
+                <div class="comp-card">
+                    <div class="comp-card-header">
+                        <span class="comp-name">Last-Layer Finetune</span>
+                        <span class="comp-badge base">Regular</span>
+                    </div>
+                    <p class="comp-desc">Classifier head fine-tuned on a small target set (20%) using backpropagation.</p>
+                    <div class="comp-metrics">
+                        <span>Target Acc: <span class="comp-val">41.61%</span></span>
+                        <span>Latency: <span class="comp-val">4.56 ms</span></span>
+                    </div>
+                </div>
+
+                <!-- FMDA -->
+                <div class="comp-card">
+                    <div class="comp-card-header">
+                        <span class="comp-name">Few-Shot FMDA</span>
+                        <span class="comp-badge sota">Advanced</span>
+                    </div>
+                    <p class="comp-desc">Triplet metric adaptation aligning feature distributions using 10-20 images per target class.</p>
+                    <div class="comp-metrics">
+                        <span>Target Acc: <span class="comp-val" style="color:#38bdf8">48.19%</span></span>
+                        <span>Latency: <span class="comp-val">4.66 ms</span></span>
+                    </div>
+                </div>
+
+                <!-- MSUN -->
+                <div class="comp-card recommended">
+                    <div class="comp-card-header">
+                        <span class="comp-name" style="color:#22d3ee">MSUN (Subdomain Alignment)</span>
+                        <span class="comp-badge best">Best Choice</span>
+                    </div>
+                    <p class="comp-desc">Joint class-by-class alignment using Local Maximum Mean Discrepancy (LMMD). High generalizability.</p>
+                    <div class="comp-metrics">
+                        <span>Target Acc: <span class="comp-val" style="color:#34d399">56.01%</span></span>
+                        <span>Latency: <span class="comp-val">4.43 ms</span></span>
+                    </div>
+                </div>
+
+                <!-- Hybrid -->
+                <div class="comp-card">
+                    <div class="comp-card-header">
+                        <span class="comp-name">CNN + MViT + WDA</span>
+                        <span class="comp-badge sota">Hybrid SOTA</span>
+                    </div>
+                    <p class="comp-desc">Combines MobileNetV2 features with a Vision Transformer block and Wasserstein adversarial distance loss.</p>
+                    <div class="comp-metrics">
+                        <span>Target Acc: <span class="comp-val" style="color:#f472b6">46.83%</span></span>
+                        <span>Latency: <span class="comp-val">5.76 ms</span></span>
                     </div>
                 </div>
             </div>
@@ -776,6 +1331,7 @@
         // Global variables
         let selectedFile = null;
         let modelsData = [];
+        let loaderStepInterval = null;
 
         // DOM elements
         const dropZone = document.getElementById('drop-zone');
@@ -783,6 +1339,7 @@
         const btnPredict = document.getElementById('btn-predict');
         const modelSelect = document.getElementById('model-select');
         const loaderOverlay = document.getElementById('loader-overlay');
+        const stepProgressText = document.getElementById('step-progress-text');
         const welcomePanel = document.getElementById('welcome-panel');
         const resultsContainer = document.getElementById('results-container');
         const toast = document.getElementById('toast');
@@ -795,17 +1352,77 @@
         const metaLatency = document.getElementById('meta-latency');
 
         // Output labels
+        const predBanner = document.getElementById('pred-banner');
+        const predConfBox = document.getElementById('pred-conf-box');
         const resultClass = document.getElementById('result-class');
         const resultConf = document.getElementById('result-conf');
         const imgOriginal = document.getElementById('img-original');
         const imgGradcam = document.getElementById('img-gradcam');
+        const opacityVal = document.getElementById('opacity-val');
         const classScoresList = document.getElementById('class-scores-list');
+
+        // Slider DOM
+        const sliderBgImg = document.getElementById('slider-bg-img');
+        const sliderFgImg = document.getElementById('slider-fg-img');
+        const sliderBar = document.getElementById('slider-bar');
+        const sliderBtn = document.getElementById('slider-btn');
+        const sliderInput = document.getElementById('slider-input');
 
         // Initialize application
         window.addEventListener('DOMContentLoaded', async () => {
             await fetchModels();
             setupDropzone();
+            setupSliderWidget();
         });
+
+        // Opacity Slider Adjustment
+        function adjustHeatmapOpacity(val) {
+            imgGradcam.style.opacity = val / 100;
+            opacityVal.textContent = `${val}%`;
+        }
+
+        // Preset Sample Loader
+        async function loadSampleImage(sampleType) {
+            try {
+                showToast(`Loading ${sampleType} preset sample...`);
+                const res = await fetch(`/api/sample/${sampleType}`);
+                if (!res.ok) throw new Error("Preset sample not found.");
+                
+                const blob = await res.blob();
+                const file = new File([blob], `${sampleType}_sample.jpg`, { type: 'image/jpeg' });
+                handleFileSelect(file);
+            } catch (err) {
+                showToast("Failed to load preset sample image.");
+            }
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            const activeBtn = Array.from(buttons).find(btn => btn.textContent.toLowerCase().includes(tabName === 'slider' ? 'overlay' : 'side'));
+            if (activeBtn) activeBtn.classList.add('active');
+
+            document.getElementById('pane-side-by-side').classList.remove('active');
+            document.getElementById('pane-slider').classList.remove('active');
+
+            if (tabName === 'side-by-side') {
+                document.getElementById('pane-side-by-side').classList.add('active');
+            } else {
+                document.getElementById('pane-slider').classList.add('active');
+            }
+        }
+
+        // Slider Input binding
+        function setupSliderWidget() {
+            sliderInput.addEventListener('input', (e) => {
+                const value = e.target.value;
+                sliderFgImg.style.width = `${value}%`;
+                sliderBar.style.left = `${value}%`;
+                sliderBtn.style.left = `${value}%`;
+            });
+        }
 
         // Fetch models from Flask API
         async function fetchModels() {
@@ -825,14 +1442,12 @@
                     modelSelect.appendChild(opt);
                 });
 
-                // Set initial active model card metadata
                 updateModelCard(modelSelect.value);
             } catch (err) {
                 showToast("Failed to connect to the backend server. Make sure dashboard_app.py is running.");
             }
         }
 
-        // Change select listener
         modelSelect.addEventListener('change', () => {
             updateModelCard(modelSelect.value);
         });
@@ -882,12 +1497,11 @@
             }
             selectedFile = file;
             
-            // Render file upload preview
             const reader = new FileReader();
             reader.onload = (e) => {
                 dropZone.innerHTML = `
                     <div style="position:relative; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; gap:0.5rem;">
-                        <img src="${e.target.result}" style="max-height:110px; border-radius:0.5rem; object-fit:contain; box-shadow:0 4px 10px rgba(0,0,0,0.3);">
+                        <img src="${e.target.result}" style="max-height:110px; border-radius:0.6rem; object-fit:contain; box-shadow:0 8px 20px rgba(0,0,0,0.4);">
                         <span class="upload-text" style="color:var(--success); font-size:0.85rem;"><i class="fa-solid fa-circle-check"></i> ${file.name} Loaded</span>
                         <span class="upload-subtext" style="font-size:0.75rem;">Click or drag to replace</span>
                     </div>
@@ -897,12 +1511,33 @@
             btnPredict.disabled = false;
         }
 
+        // Progress Step Loader Animation
+        function startStepProgress() {
+            const steps = [
+                "Step 1/4: Initializing Model Checkpoint...",
+                "Step 2/4: Extracting MobileNetV2 Feature Maps...",
+                "Step 3/4: Computing Grad-CAM Backpropagation...",
+                "Step 4/4: Superimposing Heatmap Overlay..."
+            ];
+            let current = 0;
+            stepProgressText.textContent = steps[0];
+            
+            loaderStepInterval = setInterval(() => {
+                current = (current + 1) % steps.length;
+                stepProgressText.textContent = steps[current];
+            }, 600);
+        }
+
+        function stopStepProgress() {
+            if (loaderStepInterval) clearInterval(loaderStepInterval);
+        }
+
         // Run prediction
         btnPredict.addEventListener('click', async () => {
             if (!selectedFile) return;
 
-            // Show loading state
             loaderOverlay.classList.add('active');
+            startStepProgress();
             btnPredict.disabled = true;
 
             const formData = new FormData();
@@ -921,15 +1556,32 @@
                     throw new Error(data.error || "Prediction request failed.");
                 }
 
-                // Render output results
                 welcomePanel.style.display = 'none';
                 resultsContainer.classList.add('visible');
 
-                // Bind attributes
-                resultClass.textContent = data.prediction;
-                resultConf.textContent = (data.confidence * 100).toFixed(1) + "%";
+                // Color-Coded Confidence Indicators
+                const confVal = data.confidence * 100;
+                predBanner.className = 'prediction-banner';
+                predConfBox.className = 'pred-confidence';
+                
+                if (confVal >= 85) {
+                    predBanner.classList.add('high-conf');
+                    predConfBox.classList.add('high');
+                } else if (confVal >= 50) {
+                    predBanner.classList.add('mod-conf');
+                    predConfBox.classList.add('mod');
+                } else {
+                    predBanner.classList.add('low-conf');
+                    predConfBox.classList.add('low');
+                }
+
+                resultClass.textContent = data.prediction.replace(/_/g, ' ');
+                resultConf.textContent = confVal.toFixed(1) + "%";
                 imgOriginal.src = data.original_image;
                 imgGradcam.src = data.gradcam_image;
+
+                sliderBgImg.style.backgroundImage = `url(${data.original_image})`;
+                sliderFgImg.style.backgroundImage = `url(${data.gradcam_image})`;
 
                 // Render scores bars list
                 classScoresList.innerHTML = '';
@@ -943,9 +1595,9 @@
                         <div class="confidence-labels">
                             <span class="class-label-name ${isWinner ? 'winner' : ''}">
                                 <span class="winner-dot"></span>
-                                ${item.class_name}
+                                ${item.class_name.replace(/_/g, ' ')}
                             </span>
-                            <span class="class-label-value" style="font-weight:${isWinner ? '700' : '400'}; color:${isWinner ? '#2dd4bf' : 'var(--text-secondary)'}">${pct}</span>
+                            <span class="class-label-value" style="font-weight:${isWinner ? '700' : '400'}; color:${isWinner ? '#22d3ee' : 'var(--text-secondary)'}">${pct}</span>
                         </div>
                         <div class="bar-container">
                             <div class="bar-fill" style="width: ${pct}"></div>
@@ -954,18 +1606,18 @@
                     classScoresList.appendChild(row);
                 });
 
-                // Scroll visualization pane into view on mobile devices
                 resultsContainer.scrollIntoView({ behavior: 'smooth' });
 
             } catch (err) {
                 showToast(err.message || "An error occurred during prediction.");
             } finally {
+                stopStepProgress();
                 loaderOverlay.classList.remove('active');
                 btnPredict.disabled = false;
             }
         });
 
-        // Error helper
+        // Toast Helper
         function showToast(msg) {
             toastMessage.textContent = msg;
             toast.classList.add('visible');

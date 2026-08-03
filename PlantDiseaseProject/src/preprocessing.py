@@ -18,11 +18,12 @@ def get_transforms():
         transforms.Normalize(mean=mean, std=std)
     ])
     
-    # Domain adaptation training transformation (with color jitter, blurs, etc.)
+    # Domain adaptation training transformation (with color jitter, blurs, crop, perspective, etc.)
     adaptation_transform = transforms.Compose([
-        transforms.Resize((224, 224)),
-        transforms.RandomRotation(20),
+        transforms.RandomResizedCrop(224, scale=(0.6, 1.0)),
         transforms.RandomHorizontalFlip(),
+        transforms.RandomRotation(20),
+        transforms.RandomPerspective(distortion_scale=0.2, p=0.5),
         transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
         transforms.GaussianBlur(kernel_size=(5, 9), sigma=(0.1, 2.0)),
         transforms.ToTensor(),
@@ -30,3 +31,4 @@ def get_transforms():
     ])
     
     return standard_transform, adaptation_transform
+

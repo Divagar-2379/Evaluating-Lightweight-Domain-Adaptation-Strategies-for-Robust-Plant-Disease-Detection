@@ -173,3 +173,52 @@
 2026-07-03 14:20:07,706 - Experiment_6 - INFO - Experiment 6 completed successfully!
 
 [2026-07-10T14:57:33+0530] STATUS UPDATE: Phase 5 updated to COMPLETED
+2026-07-24 21:20:51,124 - Experiment_5 - INFO - ============================================================
+2026-07-24 21:20:51,124 - Experiment_5 - INFO - Initializing Domain Adaptation Experiment 5...
+2026-07-24 21:20:51,124 - Experiment_5 - INFO - Hyperparameters: Epochs=5, Batch=32, LR=0.001, WD=0.0001
+2026-07-24 21:20:51,143 - Experiment_5 - INFO - Using accelerator device: mps
+2026-07-24 21:20:51,143 - Experiment_5 - INFO - Starting Experiment 5: Multi-Representation Subdomain Adaptation (MSUN)...
+2026-07-24 21:20:51,544 - Experiment_5 - INFO - Epoch 1/5
+2026-07-24 21:23:14,150 - Experiment_5 - INFO -   Loss: 1.4029 (CE=1.1826, LMMD=2.2032)
+2026-07-24 21:23:14,151 - Experiment_5 - INFO -   Target Test Acc:   55.78% (Latency: 14.53 ms/image)
+2026-07-24 21:23:14,268 - Experiment_5 - INFO -   --> Saved new best checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/msun/msun_model.pth with Target Acc: 55.78%
+2026-07-24 21:23:14,268 - Experiment_5 - INFO - Epoch 2/5
+2026-07-24 21:25:52,007 - Experiment_5 - INFO -   Loss: 0.8856 (CE=0.6622, LMMD=2.2345)
+2026-07-24 21:25:52,007 - Experiment_5 - INFO -   Target Test Acc:   54.54% (Latency: 9.09 ms/image)
+2026-07-24 21:25:52,007 - Experiment_5 - INFO - Epoch 3/5
+2026-07-24 21:28:04,742 - Experiment_5 - INFO -   Loss: 0.7792 (CE=0.5579, LMMD=2.2124)
+2026-07-24 21:28:04,742 - Experiment_5 - INFO -   Target Test Acc:   54.08% (Latency: 9.39 ms/image)
+2026-07-24 21:28:04,743 - Experiment_5 - INFO - Epoch 4/5
+2026-07-24 21:34:53,466 - Experiment_5 - INFO -   Loss: 0.7130 (CE=0.4913, LMMD=2.2175)
+2026-07-24 21:34:53,466 - Experiment_5 - INFO -   Target Test Acc:   56.58% (Latency: 8.05 ms/image)
+2026-07-24 21:34:53,532 - Experiment_5 - INFO -   --> Saved new best checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/msun/msun_model.pth with Target Acc: 56.58%
+2026-07-24 21:34:53,533 - Experiment_5 - INFO - Epoch 5/5
+2026-08-03 20:32:58,953 - Experiment_1 - INFO - ============================================================
+2026-08-03 20:32:58,953 - Experiment_1 - INFO - Initializing Domain Adaptation Experiment 1...
+2026-08-03 20:32:58,953 - Experiment_1 - INFO - Hyperparameters: Epochs=15, Batch=32, LR=0.001, WD=0.0001
+2026-08-03 20:32:58,968 - Experiment_1 - INFO - Using accelerator device: mps
+2026-08-03 20:32:58,969 - Experiment_1 - INFO - Starting Experiment 1: Data Augmentation...
+2026-08-03 20:32:58,969 - Experiment_1 - INFO - Loading dataloaders with custom augmentation mapping...
+2026-08-03 20:32:59,100 - Experiment_1 - INFO - Epoch 1/15
+2026-08-03 20:33:44,159 - Experiment_1 - INFO -   Train Loss: 0.5643 | Train Acc: 0.8231
+2026-08-03 20:33:44,159 - Experiment_1 - INFO -   Val Loss:   0.1889 | Val Acc:   0.9463
+2026-08-03 20:33:44,226 - Experiment_1 - INFO -   --> Saved new best checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/augmentation/augmentation_model.pth with Val Acc: 0.9463
+2026-08-03 20:33:44,226 - Experiment_1 - INFO - Epoch 2/15
+2026-08-03 20:34:26,644 - Experiment_1 - INFO -   Train Loss: 0.2283 | Train Acc: 0.9214
+2026-08-03 20:34:26,645 - Experiment_1 - INFO -   Val Loss:   0.1231 | Val Acc:   0.9648
+2026-08-03 20:34:26,709 - Experiment_1 - INFO -   --> Saved new best checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/augmentation/augmentation_model.pth with Val Acc: 0.9648
+2026-08-03 20:34:26,709 - Experiment_1 - INFO - Epoch 3/15
+2026-08-03 20:35:15,588 - Experiment_1 - INFO -   Train Loss: 0.1714 | Train Acc: 0.9423
+2026-08-03 20:35:15,588 - Experiment_1 - INFO -   Val Loss:   0.0950 | Val Acc:   0.9699
+2026-08-03 20:35:15,669 - Experiment_1 - INFO -   --> Saved new best checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/augmentation/augmentation_model.pth with Val Acc: 0.9699
+2026-08-03 20:35:15,669 - Experiment_1 - INFO - Epoch 4/15
+2026-08-03 20:36:16,349 - Experiment_1 - INFO -   Train Loss: 0.1636 | Train Acc: 0.9431
+2026-08-03 20:36:16,349 - Experiment_1 - INFO -   Val Loss:   0.0811 | Val Acc:   0.9744
+2026-08-03 20:36:16,464 - Experiment_1 - INFO -   --> Saved new best checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/augmentation/augmentation_model.pth with Val Acc: 0.9744
+2026-08-03 20:36:16,464 - Experiment_1 - INFO - Epoch 5/15
+2026-08-03 20:37:32,471 - Experiment_1 - INFO -   Train Loss: 0.1413 | Train Acc: 0.9484
+2026-08-03 20:37:32,471 - Experiment_1 - INFO -   Val Loss:   0.0777 | Val Acc:   0.9687
+2026-08-03 20:37:32,471 - Experiment_1 - INFO - Epoch 6/15
+2026-08-03 20:38:41,324 - Experiment_1 - INFO -   Train Loss: 0.1180 | Train Acc: 0.9580
+2026-08-03 20:38:41,325 - Experiment_1 - INFO -   Val Loss:   0.0743 | Val Acc:   0.9699
+2026-08-03 20:38:41,325 - Experiment_1 - INFO - Epoch 7/15

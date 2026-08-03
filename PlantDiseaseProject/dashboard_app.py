@@ -7,12 +7,15 @@ import os
 import sys
 import io
 import base64
+import sqlite3
+from functools import wraps
 import torch
 import torch.nn as nn
 import numpy as np
 import cv2
 from PIL import Image
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, redirect, url_for, session, flash, g
+from werkzeug.security import generate_password_hash, check_password_hash
 
 # Setup paths to import from src
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +28,50 @@ from src.gradcam import GradCAM
 from src.preprocessing import get_transforms
 
 app = Flask(__name__, template_folder=os.path.join(SCRIPT_DIR, "templates"))
+app.secret_key = 'super-secret-key-for-plant-disease-dashboard' # Enable sessions
+
+DATABASE = os.path.join(SCRIPT_DIR, 'users.db')
+
+def get_db():
+    db = getattr(g, '_database', None)
+    if db is None:
+        db = g._database = sqlite3.connect(DATABASE)
+        db.row_factory = sqlite3.Row
+        # Robust schema initialization on every new connection
+        cursor = db.cursor()
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS users (
+                username TEXT PRIMARY KEY,
+                password TEXT NOT NULL
+            )
+        ''')
+        db.commit()
+    return db
+
+@app.teardown_appcontext
+def close_connection(exception):
+    db = getattr(g, '_database', None)
+    if db is not None:
+        db.close()
+
+def init_db():
+    with app.app_context():
+        db = get_db()
+        # Already initialized in get_db
+        pass
+
+# Initialize the user database
+init_db()
+
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'username' not in session:
+            if request.path.startswith('/api/'):
+                return jsonify({'error': 'Unauthorized'}), 401
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
 
 CLASS_NAMES = [
     'Corn_Common_Rust',
@@ -128,11 +175,75 @@ def get_loaded_model(model_key, device):
     loaded_models[model_key] = model
     return model
 
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+    if 'username' in session:
+        return redirect(url_for('home'))
+        
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+        confirm_password = request.form.get('confirm_password', '')
+        
+        if not username or not password:
+            flash('All fields are required.', 'danger')
+            return render_template('signup.html')
+            
+        if password != confirm_password:
+            flash('Passwords do not match.', 'danger')
+            return render_template('signup.html')
+            
+        db = get_db()
+        try:
+            hashed_pw = generate_password_hash(password)
+            db.execute('INSERT INTO users (username, password) VALUES (?, ?)', (username, hashed_pw))
+            db.commit()
+            flash('Signup successful! Please log in.', 'success')
+            return redirect(url_for('login'))
+        except sqlite3.IntegrityError:
+            flash('Username already exists. Please choose a different one.', 'danger')
+            return render_template('signup.html')
+            
+    return render_template('signup.html')
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if 'username' in session:
+        return redirect(url_for('home'))
+        
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+        
+        if not username or not password:
+            flash('Username and password are required.', 'danger')
+            return render_template('login.html')
+            
+        db = get_db()
+        user = db.execute('SELECT * FROM users WHERE username = ?', (username,)).fetchone()
+        
+        if user and check_password_hash(user['password'], password):
+            session['username'] = user['username']
+            return redirect(url_for('home'))
+        else:
+            flash('Invalid username or password.', 'danger')
+            return render_template('login.html')
+            
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.pop('username', None)
+    flash('You have been logged out.', 'info')
+    return redirect(url_for('login'))
+
 @app.route('/')
+@login_required
 def home():
     return render_template('index.html')
 
 @app.route('/api/models', methods=['GET'])
+@login_required
 def get_models():
     """
     Returns list of available models and metadata.
@@ -149,7 +260,30 @@ def get_models():
         })
     return jsonify(response_data)
 
+@app.route('/api/sample/<disease_type>', methods=['GET'])
+@login_required
+def get_sample_image(disease_type):
+    """
+    Returns a sample preset leaf image from PlantDoc test set.
+    """
+    sample_map = {
+        'tomato': 'datasets/PlantDoc/test/Tomato_Early_Blight/test_Tomato Early blight leaf_1.jpg',
+        'corn': 'datasets/PlantDoc/test/Corn_Common_Rust/test_Corn rust leaf_1.jpg',
+        'potato': 'datasets/PlantDoc/test/Potato_Early_Blight/test_Potato Early blight leaf_1.jpg'
+    }
+    rel_path = sample_map.get(disease_type)
+    if not rel_path:
+        return jsonify({'error': 'Sample type not found'}), 404
+        
+    abs_path = os.path.join(PROJECT_DIR, rel_path)
+    if not os.path.exists(abs_path):
+        return jsonify({'error': f'Sample file missing at {abs_path}'}), 404
+        
+    from flask import send_file
+    return send_file(abs_path, mimetype='image/jpeg')
+
 @app.route('/api/predict', methods=['POST'])
+@login_required
 def predict():
     """
     Receives an image, runs inference through selected model, generates prediction confidences,

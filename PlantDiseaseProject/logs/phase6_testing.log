@@ -53,3 +53,33 @@
 2026-07-03 14:35:35,246 - Phase6_Testing - INFO - | Exp 6: CNN + MViT + WDA (Hybrid) | 10.110M | 38.80 MB | 5.76 ms | Loaded |
 2026-07-03 14:35:35,246 - Phase6_Testing - INFO - Phase 6 System Verification completed successfully!
 [2026-07-10T14:57:39+0530] STATUS UPDATE: Phase 6 updated to COMPLETED
+2026-08-03 20:32:33,452 - Phase6_Testing - INFO - ============================================================
+2026-08-03 20:32:33,452 - Phase6_Testing - INFO - Initializing Phase 6 System Verification & Testing Suite...
+2026-08-03 20:32:33,488 - Phase6_Testing - INFO - Using device: mps
+2026-08-03 20:32:33,488 - Phase6_Testing - INFO - --- RUNNING DATALOADER INTEGRITY UNIT TESTS ---
+2026-08-03 20:32:33,563 - Phase6_Testing - INFO - Loader 'source_train': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-08-03 20:32:33,592 - Phase6_Testing - INFO - Loader 'source_val': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-08-03 20:32:33,617 - Phase6_Testing - INFO - Loader 'source_test': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-08-03 20:32:33,870 - Phase6_Testing - INFO - Loader 'target_adaptation': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-08-03 20:32:34,093 - Phase6_Testing - INFO - Loader 'target_test': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-08-03 20:32:34,094 - Phase6_Testing - INFO - [SUCCESS] Dataloader unit tests passed successfully!
+
+2026-08-03 20:32:34,106 - Phase6_Testing - INFO - --- RUNNING GRAD-CAM EXPLAINABILITY VISUAL CHECK ---
+2026-08-03 20:32:34,950 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 0 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_0.png
+2026-08-03 20:32:34,984 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 1 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_1.png
+2026-08-03 20:32:35,002 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 2 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_2.png
+2026-08-03 20:32:35,021 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 3 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_3.png
+2026-08-03 20:32:35,039 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 4 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_4.png
+2026-08-03 20:32:35,039 - Phase6_Testing - INFO - [SUCCESS] Saved 5 Grad-CAM visualizations to results/gradcam/.
+
+2026-08-03 20:32:35,039 - Phase6_Testing - INFO - --- RUNNING SYSTEM RESOURCE PROFILING ---
+2026-08-03 20:32:35,050 - Phase6_Testing - INFO - | Strategy | Parameters (M) | File Size (MB) | Avg Latency (ms/img) | Status |
+2026-08-03 20:32:35,051 - Phase6_Testing - INFO - |---|---|---|---|---|
+2026-08-03 20:32:37,330 - Phase6_Testing - INFO - | Baseline | 2.234M | 8.75 MB | 4.99 ms | Loaded |
+2026-08-03 20:32:39,402 - Phase6_Testing - INFO - | Exp 1: Augmentation | 2.234M | 8.76 MB | 4.51 ms | Loaded |
+2026-08-03 20:32:41,500 - Phase6_Testing - INFO - | Exp 2: Fine-Tuning | 2.234M | 8.75 MB | 4.50 ms | Loaded |
+2026-08-03 20:32:43,683 - Phase6_Testing - INFO - | Exp 3: Recomposition | 2.234M | 8.76 MB | 5.15 ms | Loaded |
+2026-08-03 20:32:45,797 - Phase6_Testing - INFO - | Exp 4: Few-Shot Metric DA | 2.234M | 8.75 MB | 4.52 ms | Loaded |
+2026-08-03 20:32:47,893 - Phase6_Testing - INFO - | Exp 5: MSUN | 2.234M | 8.75 MB | 4.65 ms | Loaded |
+2026-08-03 20:32:50,534 - Phase6_Testing - INFO - | Exp 6: CNN + MViT + WDA (Hybrid) | 10.110M | 38.80 MB | 5.90 ms | Loaded |
+2026-08-03 20:32:50,535 - Phase6_Testing - INFO - Phase 6 System Verification completed successfully!

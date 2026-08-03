@@ -38,7 +38,32 @@ import random
 from PIL import Image
 from torch.utils.data import Dataset
 
+def get_discriminative_optimizer(model, base_lr, weight_decay=1e-4, backbone_scale=0.01):
+    """
+    Creates an Adam optimizer with discriminative learning rates.
+    Backbone is trained at base_lr * backbone_scale, heads/transformers at base_lr.
+    """
+    backbone_params = []
+    head_params = []
+    
+    for name, param in model.named_parameters():
+        if not param.requires_grad:
+            continue
+        if "features" in name:
+            backbone_params.append(param)
+        else:
+            head_params.append(param)
+            
+    param_groups = []
+    if backbone_params:
+        param_groups.append({"params": backbone_params, "lr": base_lr * backbone_scale})
+    if head_params:
+        param_groups.append({"params": head_params, "lr": base_lr})
+        
+    return torch.optim.Adam(param_groups, weight_decay=weight_decay)
+
 def compute_mmd(x, y):
+
     """
     Computes Maximum Mean Discrepancy (MMD) between x and y with a multi-scale RBF kernel.
     """
@@ -63,7 +88,8 @@ def compute_mmd(x, y):
 def recompose_image(src_img, bg_img):
     """
     Isolates foreground leaf from source image (PlantVillage, on solid bright background)
-    and places it onto a target background image (PlantDoc).
+    and places it onto a target background image (PlantDoc) using HSV color segmentation
+    and morphological cleaning.
     """
     # Convert PIL Images to numpy arrays (RGB to BGR for OpenCV)
     src_cv = cv2.cvtColor(np.array(src_img), cv2.COLOR_RGB2BGR)
@@ -73,16 +99,35 @@ def recompose_image(src_img, bg_img):
     src_cv = cv2.resize(src_cv, (224, 224))
     bg_cv = cv2.resize(bg_cv, (224, 224))
     
-    # Segment foreground from source
-    gray = cv2.cvtColor(src_cv, cv2.COLOR_BGR2GRAY)
+    # Convert source to HSV to segment leaf colors (green, yellow, brown)
+    hsv = cv2.cvtColor(src_cv, cv2.COLOR_BGR2HSV)
     
-    # PlantVillage leaves are on clean light backgrounds.
-    # Convert to binary mask using binary inversion (background is bright) and Otsu's thresholding
-    _, mask = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    # Define color range for green leaves
+    lower_green = np.array([20, 20, 20])
+    upper_green = np.array([90, 255, 255])
+    mask_green = cv2.inRange(hsv, lower_green, upper_green)
     
-    # Fill small holes inside the leaf using morphological closing
+    # Define color range for yellow/brown/rust areas
+    lower_brown = np.array([5, 20, 20])
+    upper_brown = np.array([20, 255, 255])
+    mask_brown = cv2.inRange(hsv, lower_brown, upper_brown)
+    
+    # Combine masks
+    mask = cv2.bitwise_or(mask_green, mask_brown)
+    
+    # Fallback to Otsu's thresholding if the color mask is too sparse
+    if cv2.countNonZero(mask) < 2000:
+        gray = cv2.cvtColor(src_cv, cv2.COLOR_BGR2GRAY)
+        _, mask_otsu = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+        mask = cv2.bitwise_or(mask, mask_otsu)
+        
+    # Morphological cleaning to close holes and remove background speckles
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
+    
+    # Smooth mask edges
+    mask = cv2.GaussianBlur(mask, (3, 3), 0)
     
     # Convert mask to 3-channel float [0.0, 1.0]
     mask_3ch = cv2.merge([mask, mask, mask]) / 255.0
@@ -92,6 +137,7 @@ def recompose_image(src_img, bg_img):
     
     # Convert back to PIL Image (RGB)
     return Image.fromarray(cv2.cvtColor(recomposed, cv2.COLOR_BGR2RGB))
+
 
 class BackgroundRecompositionDataset(Dataset):
     """
@@ -249,15 +295,12 @@ def run_experiment_1(project_dir, args, logger, device):
         logger.error("Failed to load required dataloaders.")
         sys.exit(1)
         
-    # Initialize a new model (frozen backbone, new head)
-    model = initialize_model(num_classes=8, freeze_features=True).to(device)
+    # Initialize a new model (unfreeze from block 14)
+    model = initialize_model(num_classes=8, freeze_features=True, unfreeze_from_block=14).to(device)
     
     criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.Adam(
-        [p for p in model.parameters() if p.requires_grad],
-        lr=args.lr,
-        weight_decay=args.weight_decay
-    )
+    optimizer = get_discriminative_optimizer(model, base_lr=args.lr, weight_decay=args.weight_decay)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     
     best_val_acc = 0.0
     exp_dir = os.path.join(project_dir, "models", "augmentation")
@@ -268,6 +311,7 @@ def run_experiment_1(project_dir, args, logger, device):
         logger.info(f"Epoch {epoch}/{args.epochs}")
         train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
         val_loss, val_acc = validate_one_epoch(model, val_loader, criterion, device)
+        scheduler.step()
         
         logger.info(f"  Train Loss: {train_loss:.4f} | Train Acc: {train_acc:.4f}")
         logger.info(f"  Val Loss:   {val_loss:.4f} | Val Acc:   {val_acc:.4f}")
@@ -290,6 +334,7 @@ def run_experiment_1(project_dir, args, logger, device):
     
     logger.info(f"Experiment 1 Target Accuracy: {target_acc * 100:.2f}% (Latency: {tgt_latency:.2f} ms/image)")
     logger.info("Experiment 1 completed successfully!\n")
+
 
 def run_experiment_2(project_dir, args, logger, device):
     """
@@ -316,20 +361,16 @@ def run_experiment_2(project_dir, args, logger, device):
         logger.error("Failed to load required target adaptation dataloaders.")
         sys.exit(1)
         
-    # Initialize and load baseline weights
-    model = initialize_model(num_classes=8, freeze_features=True)
+    # Initialize and load baseline weights (with partial unfreezing from block 14)
+    model = initialize_model(num_classes=8, freeze_features=True, unfreeze_from_block=14)
     model.load_state_dict(torch.load(baseline_path, map_location=device))
     model = model.to(device)
     
     logger.info("Loaded baseline model weights successfully.")
     
     criterion = nn.CrossEntropyLoss()
-    # Fine-tune classifier with lower learning rate
-    optimizer = torch.optim.Adam(
-        [p for p in model.parameters() if p.requires_grad],
-        lr=args.lr,
-        weight_decay=args.weight_decay
-    )
+    optimizer = get_discriminative_optimizer(model, base_lr=args.lr, weight_decay=args.weight_decay)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     
     best_test_acc = 0.0
     exp_dir = os.path.join(project_dir, "models", "finetune")
@@ -340,6 +381,7 @@ def run_experiment_2(project_dir, args, logger, device):
     for epoch in range(1, args.epochs + 1):
         logger.info(f"Epoch {epoch}/{args.epochs}")
         train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
+        scheduler.step()
         
         # Evaluate performance on target test split
         tgt_labels, tgt_preds, tgt_latency = evaluate_model(model, target_test_loader, device)
@@ -356,6 +398,7 @@ def run_experiment_2(project_dir, args, logger, device):
             
     logger.info(f"Experiment 2 Final Best Target Accuracy: {best_test_acc * 100:.2f}%")
     logger.info("Experiment 2 completed successfully!\n")
+
 
 def run_experiment_3(project_dir, args, logger, device):
     """
@@ -412,15 +455,12 @@ def run_experiment_3(project_dir, args, logger, device):
         logger.error("Failed to load validation or target test splits.")
         sys.exit(1)
         
-    # Initialize a new model (frozen backbone, new head)
-    model = initialize_model(num_classes=8, freeze_features=True).to(device)
+    # Initialize a new model (unfreeze from block 14)
+    model = initialize_model(num_classes=8, freeze_features=True, unfreeze_from_block=14).to(device)
     
     criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.Adam(
-        [p for p in model.parameters() if p.requires_grad],
-        lr=args.lr,
-        weight_decay=args.weight_decay
-    )
+    optimizer = get_discriminative_optimizer(model, base_lr=args.lr, weight_decay=args.weight_decay)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     
     best_val_acc = 0.0
     exp_dir = os.path.join(project_dir, "models", "recomposition")
@@ -431,12 +471,14 @@ def run_experiment_3(project_dir, args, logger, device):
         logger.info(f"Epoch {epoch}/{args.epochs}")
         train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
         val_loss, val_acc = validate_one_epoch(model, val_loader, criterion, device)
+        scheduler.step()
         
         logger.info(f"  Train Loss: {train_loss:.4f} | Train Acc: {train_acc:.4f}")
         logger.info(f"  Val Loss:   {val_loss:.4f} | Val Acc:   {val_acc:.4f}")
         
         if val_acc > best_val_acc:
             best_val_acc = val_acc
+
             torch.save(model.state_dict(), model_path)
             logger.info(f"  --> Saved new best checkpoint to {model_path} with Val Acc: {best_val_acc:.4f}")
             
@@ -521,19 +563,17 @@ def run_experiment_4(project_dir, args, logger, device):
         logger.error(f"Baseline checkpoint not found at {baseline_path}. Train baseline first.")
         sys.exit(1)
         
-    model = initialize_model(num_classes=8, freeze_features=True)
+    # Initialize and load baseline weights (with partial unfreezing from block 14)
+    model = initialize_model(num_classes=8, freeze_features=True, unfreeze_from_block=14)
     model.load_state_dict(torch.load(baseline_path, map_location=device))
     model = model.to(device)
     
     criterion_ce = nn.CrossEntropyLoss()
     criterion_triplet = nn.TripletMarginLoss(margin=1.0)
     
-    # Optimize classifier parameters
-    optimizer = torch.optim.Adam(
-        [p for p in model.parameters() if p.requires_grad],
-        lr=args.lr,
-        weight_decay=args.weight_decay
-    )
+    # Optimize parameters with discriminative rates
+    optimizer = get_discriminative_optimizer(model, base_lr=args.lr, weight_decay=args.weight_decay)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     
     best_test_acc = 0.0
     exp_dir = os.path.join(project_dir, "models", "fmda")
@@ -590,6 +630,7 @@ def run_experiment_4(project_dir, args, logger, device):
             correct_anchors += torch.sum(preds == labels.data).item()
             total_anchors += labels.size(0)
             
+        scheduler.step()
         epoch_loss = running_loss / total_anchors
         epoch_ce = running_ce / total_anchors
         epoch_triplet = running_triplet / total_anchors
@@ -607,6 +648,7 @@ def run_experiment_4(project_dir, args, logger, device):
             best_test_acc = test_acc
             torch.save(model.state_dict(), model_path)
             logger.info(f"  --> Saved new best checkpoint to {model_path} with Target Acc: {best_test_acc * 100:.2f}%")
+
             
     logger.info(f"Experiment 4 Final Best Target Accuracy: {best_test_acc * 100:.2f}%")
     logger.info("Experiment 4 completed successfully!\n")
@@ -649,28 +691,28 @@ def run_experiment_5(project_dir, args, logger, device):
         logger.error(f"Baseline checkpoint not found at {baseline_path}. Train baseline first.")
         sys.exit(1)
         
-    model = initialize_model(num_classes=8, freeze_features=True)
+    # Load baseline checkpoint (with partial unfreezing from block 14)
+    model = initialize_model(num_classes=8, freeze_features=True, unfreeze_from_block=14)
     model.load_state_dict(torch.load(baseline_path, map_location=device))
     model = model.to(device)
     
     criterion_ce = nn.CrossEntropyLoss()
     
-    # Optimize classifier parameters
-    optimizer = torch.optim.Adam(
-        [p for p in model.parameters() if p.requires_grad],
-        lr=args.lr,
-        weight_decay=args.weight_decay
-    )
+    # Optimize with discriminative learning rates
+    optimizer = get_discriminative_optimizer(model, base_lr=args.lr, weight_decay=args.weight_decay)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     
     best_test_acc = 0.0
     exp_dir = os.path.join(project_dir, "models", "msun")
     os.makedirs(exp_dir, exist_ok=True)
     model_path = os.path.join(exp_dir, "msun_model.pth")
     
-    beta = 0.1 # weighting for LMMD loss
-    
     for epoch in range(1, args.epochs + 1):
-        logger.info(f"Epoch {epoch}/{args.epochs}")
+        # Calculate dynamic beta weight mapping from 0 to 0.2
+        p = float(epoch - 1) / max(1, args.epochs - 1)
+        beta = 0.2 * (2.0 / (1.0 + np.exp(-10 * p)) - 1.0)
+        
+        logger.info(f"Epoch {epoch}/{args.epochs} | LMMD weight beta: {beta:.4f}")
         model.train()
         
         running_loss = 0.0
@@ -738,6 +780,7 @@ def run_experiment_5(project_dir, args, logger, device):
             running_lmmd += loss_lmmd.item() * xs.size(0)
             total_samples += xs.size(0)
             
+        scheduler.step()
         epoch_loss = running_loss / total_samples
         epoch_ce = running_ce / total_samples
         epoch_lmmd = running_lmmd / total_samples
@@ -795,7 +838,8 @@ def run_experiment_6(project_dir, args, logger, device):
         logger.error(f"Baseline checkpoint not found at {baseline_path}. Train baseline first.")
         sys.exit(1)
         
-    baseline_model = initialize_model(num_classes=8, freeze_features=True)
+    # Load baseline model first (with partial unfreezing from block 14)
+    baseline_model = initialize_model(num_classes=8, freeze_features=True, unfreeze_from_block=14)
     baseline_model.load_state_dict(torch.load(baseline_path, map_location=device))
     
     # Create Hybrid CNN + Transformer Model
@@ -809,27 +853,28 @@ def run_experiment_6(project_dir, args, logger, device):
     criterion_ce = nn.CrossEntropyLoss()
     
     # Optimizers
-    # Optimize classifier + transformer in model
-    optimizer_model = torch.optim.Adam(
-        [p for p in model.parameters() if p.requires_grad],
-        lr=args.lr,
-        weight_decay=args.weight_decay
-    )
+    # Optimize classifier + transformer + unfrozen backbone features in model
+    optimizer_model = get_discriminative_optimizer(model, base_lr=args.lr, weight_decay=args.weight_decay)
     optimizer_critic = torch.optim.Adam(
         critic.parameters(),
         lr=args.lr,
         weight_decay=args.weight_decay
     )
     
+    scheduler_model = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer_model, T_max=args.epochs)
+    scheduler_critic = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer_critic, T_max=args.epochs)
+    
     best_test_acc = 0.0
     exp_dir = os.path.join(project_dir, "models", "hybrid")
     os.makedirs(exp_dir, exist_ok=True)
     model_path = os.path.join(exp_dir, "hybrid_model.pth")
     
-    wd_lambda = 0.1 # weighting factor for Wasserstein Distance loss
-    
     for epoch in range(1, args.epochs + 1):
-        logger.info(f"Epoch {epoch}/{args.epochs}")
+        # Calculate dynamic wd_lambda weight mapping from 0 to 0.2
+        p = float(epoch - 1) / max(1, args.epochs - 1)
+        wd_lambda = 0.2 * (2.0 / (1.0 + np.exp(-10 * p)) - 1.0)
+        
+        logger.info(f"Epoch {epoch}/{args.epochs} | Scheduled Wasserstein weight wd_lambda: {wd_lambda:.4f}")
         model.train()
         critic.train()
         
@@ -869,8 +914,8 @@ def run_experiment_6(project_dir, args, logger, device):
             optimizer_critic.step()
             
             # Clip critic weights to maintain 1-Lipschitz continuity
-            for p in critic.parameters():
-                p.data.clamp_(-0.01, 0.01)
+            for p_critic in critic.parameters():
+                p_critic.data.clamp_(-0.01, 0.01)
                 
             # ----------------------------------------
             # Step 2: Train Generator Model
@@ -902,6 +947,8 @@ def run_experiment_6(project_dir, args, logger, device):
             running_wd += loss_wd.item() * xs.size(0)
             total_samples += xs.size(0)
             
+        scheduler_model.step()
+        scheduler_critic.step()
         epoch_loss = running_loss / total_samples
         epoch_ce = running_ce / total_samples
         epoch_wd = running_wd / total_samples
@@ -921,6 +968,7 @@ def run_experiment_6(project_dir, args, logger, device):
             
     logger.info(f"Experiment 6 Final Best Target Accuracy: {best_test_acc * 100:.2f}%")
     logger.info("Experiment 6 completed successfully!\n")
+
 
 if __name__ == "__main__":
     import argparse
