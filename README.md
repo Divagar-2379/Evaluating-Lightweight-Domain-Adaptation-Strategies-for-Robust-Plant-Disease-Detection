@@ -66,21 +66,21 @@ This repository contains the complete implementation, experimental evaluation fr
 ---
 
 ### Phase 2: Data Preprocessing & Validation
-- **Status**: `[IN_PROGRESS]`
-- **Updated At**: 2026-06-24T16:16:22+0530
+- **Status**: `[COMPLETED]`
+- **Updated At**: 2026-07-03T12:56:36+0530
 - **Description**: Configure image transformations, normalize source/target domains, crop leaves, and split datasets.
 - **Tasks**:
   - [x] Download, filter, and structure the source (PlantVillage) and target (PlantDoc) dataset splits using `download_datasets.py`.
-  - [ ] Build dataset loader classes in `src/data_loader.py` supporting `PlantVillage` and `PlantDoc`.
-  - [ ] Implement standard preprocessing (resize to 224x224, normalization to ImageNet stats) in `src/preprocessing.py`.
+  - [x] Build dataset loader classes in `src/data_loader.py` supporting `PlantVillage` and `PlantDoc`.
+  - [x] Implement standard preprocessing (resize to 224x224, normalization to ImageNet stats) in `src/preprocessing.py`.
   - [x] Validate class balancing and write dataset audit log (completed via `exploratory_analysis.ipynb`).
 - **Log Location**: `logs/phase2_data_prep.log`
 
 ---
 
 ### Phase 3: Baseline Model Development
-- **Status**: `[PENDING]`
-- **Updated At**: 2026-06-24T14:55:00Z
+- **Status**: `[COMPLETED]`
+- **Updated At**: 2026-07-03T13:03:13+0530
 - **Description**: Initialize the pretrained `MobileNetV2` backbone, modify classification head for 8 classes, and train on the Source Domain.
 - **Tasks**:
   1. Freeze feature extraction layers, replace classifier head in `src/train.py`.
@@ -91,8 +91,8 @@ This repository contains the complete implementation, experimental evaluation fr
 ---
 
 ### Phase 4: Domain Shift Quantification
-- **Status**: `[PENDING]`
-- **Updated At**: 2026-06-24T14:55:00Z
+- **Status**: `[COMPLETED]`
+- **Updated At**: 2026-07-03T13:07:32+0530
 - **Description**: Run inference of baseline model on target field images to establish the performance baseline and measure drop.
 - **Tasks**:
   1. Test model on `PlantVillage` test split (expected ~97% accuracy).
@@ -103,8 +103,8 @@ This repository contains the complete implementation, experimental evaluation fr
 ---
 
 ### Phase 5: Domain Adaptation Experiments
-- **Status**: `[PENDING]`
-- **Updated At**: 2026-06-24T14:55:00Z
+- **Status**: `[COMPLETED]`
+- **Updated At**: 2026-07-10T14:57:33+0530
 - **Description**: Develop and execute the domain adaptation strategies sequentially.
 - **Experiments**:
   - **Exp 1: Data Augmentation**: Color jittering, Gaussian blur, random rotations, shadows to match field noise.
@@ -118,8 +118,8 @@ This repository contains the complete implementation, experimental evaluation fr
 ---
 
 ### Phase 6: System Verification & Testing
-- **Status**: `[PENDING]`
-- **Updated At**: 2026-06-24T14:55:00Z
+- **Status**: `[COMPLETED]`
+- **Updated At**: 2026-07-10T14:57:39+0530
 - **Description**: Run validation tests across unit, integration, explainability (Grad-CAM), and performance metrics.
 - **Tasks**:
   1. Unit tests on loaders and augmentations.
@@ -130,16 +130,16 @@ This repository contains the complete implementation, experimental evaluation fr
 ---
 
 ### Phase 7: Statistical Validation & Thesis Reporting
-- **Status**: `[PENDING]`
-- **Updated At**: 2026-06-24T14:55:00Z
+- **Status**: `[COMPLETED]`
+- **Updated At**: 2026-07-03T15:13:48+0530
 - **Description**: Execute paired t-tests to evaluate performance changes, compile final performance comparison table, and generate visual charts.
 - **Log Location**: `logs/phase7_stats_validation.log`
 
 ---
 
 ### Phase 8: Final Dissertation Document Compilation
-- **Status**: `[PENDING]`
-- **Updated At**: 2026-06-24T14:55:00Z
+- **Status**: `[COMPLETED]`
+- **Updated At**: 2026-07-03T15:14:38+0530
 - **Description**: Generate the full thesis chapter as a PDF containing methodology, diagrams, Gantt chart, metrics, and comparisons.
 - **Log Location**: `logs/phase8_compilation.log`
 

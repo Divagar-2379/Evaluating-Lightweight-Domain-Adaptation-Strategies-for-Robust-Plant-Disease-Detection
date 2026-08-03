@@ -1,0 +1,55 @@
+2026-07-03 14:33:59,452 - Phase6_Testing - INFO - ============================================================
+2026-07-03 14:33:59,452 - Phase6_Testing - INFO - Initializing Phase 6 System Verification & Testing Suite...
+2026-07-03 14:33:59,471 - Phase6_Testing - INFO - Using device: mps
+2026-07-03 14:33:59,471 - Phase6_Testing - INFO - --- RUNNING DATALOADER INTEGRITY UNIT TESTS ---
+2026-07-03 14:33:59,584 - Phase6_Testing - INFO - Loader 'source_train': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:33:59,611 - Phase6_Testing - INFO - Loader 'source_val': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:33:59,636 - Phase6_Testing - INFO - Loader 'source_test': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:33:59,923 - Phase6_Testing - INFO - Loader 'target_adaptation': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:34:00,125 - Phase6_Testing - INFO - Loader 'target_test': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:34:00,125 - Phase6_Testing - INFO - [SUCCESS] Dataloader unit tests passed successfully!
+
+2026-07-03 14:34:00,136 - Phase6_Testing - INFO - --- RUNNING GRAD-CAM EXPLAINABILITY VISUAL CHECK ---
+2026-07-03 14:34:45,932 - Phase6_Testing - INFO - ============================================================
+2026-07-03 14:34:45,932 - Phase6_Testing - INFO - Initializing Phase 6 System Verification & Testing Suite...
+2026-07-03 14:34:45,948 - Phase6_Testing - INFO - Using device: mps
+2026-07-03 14:34:45,948 - Phase6_Testing - INFO - --- RUNNING DATALOADER INTEGRITY UNIT TESTS ---
+2026-07-03 14:34:45,991 - Phase6_Testing - INFO - Loader 'source_train': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:34:46,011 - Phase6_Testing - INFO - Loader 'source_val': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:34:46,031 - Phase6_Testing - INFO - Loader 'source_test': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:34:46,217 - Phase6_Testing - INFO - Loader 'target_adaptation': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:34:46,419 - Phase6_Testing - INFO - Loader 'target_test': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:34:46,421 - Phase6_Testing - INFO - [SUCCESS] Dataloader unit tests passed successfully!
+
+2026-07-03 14:34:46,433 - Phase6_Testing - INFO - --- RUNNING GRAD-CAM EXPLAINABILITY VISUAL CHECK ---
+2026-07-03 14:35:18,038 - Phase6_Testing - INFO - ============================================================
+2026-07-03 14:35:18,038 - Phase6_Testing - INFO - Initializing Phase 6 System Verification & Testing Suite...
+2026-07-03 14:35:18,054 - Phase6_Testing - INFO - Using device: mps
+2026-07-03 14:35:18,054 - Phase6_Testing - INFO - --- RUNNING DATALOADER INTEGRITY UNIT TESTS ---
+2026-07-03 14:35:18,099 - Phase6_Testing - INFO - Loader 'source_train': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:35:18,119 - Phase6_Testing - INFO - Loader 'source_val': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:35:18,139 - Phase6_Testing - INFO - Loader 'source_test': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:35:18,404 - Phase6_Testing - INFO - Loader 'target_adaptation': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:35:18,606 - Phase6_Testing - INFO - Loader 'target_test': Batch Image Shape=[32, 3, 224, 224], Labels Shape=[32]
+2026-07-03 14:35:18,606 - Phase6_Testing - INFO - [SUCCESS] Dataloader unit tests passed successfully!
+
+2026-07-03 14:35:18,618 - Phase6_Testing - INFO - --- RUNNING GRAD-CAM EXPLAINABILITY VISUAL CHECK ---
+2026-07-03 14:35:20,037 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 0 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_0.png
+2026-07-03 14:35:20,064 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 1 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_1.png
+2026-07-03 14:35:20,081 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 2 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_2.png
+2026-07-03 14:35:20,099 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 3 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_3.png
+2026-07-03 14:35:20,117 - Phase6_Testing - INFO - Saved Grad-CAM explainability map for sample 4 (class=0) to /Users/diva/Downloads/Research/PlantDiseaseProject/results/gradcam/target_sample_4.png
+2026-07-03 14:35:20,117 - Phase6_Testing - INFO - [SUCCESS] Saved 5 Grad-CAM visualizations to results/gradcam/.
+
+2026-07-03 14:35:20,117 - Phase6_Testing - INFO - --- RUNNING SYSTEM RESOURCE PROFILING ---
+2026-07-03 14:35:20,128 - Phase6_Testing - INFO - | Strategy | Parameters (M) | File Size (MB) | Avg Latency (ms/img) | Status |
+2026-07-03 14:35:20,128 - Phase6_Testing - INFO - |---|---|---|---|---|
+2026-07-03 14:35:22,235 - Phase6_Testing - INFO - | Baseline | 2.234M | 8.75 MB | 4.84 ms | Loaded |
+2026-07-03 14:35:24,338 - Phase6_Testing - INFO - | Exp 1: Augmentation | 2.234M | 8.76 MB | 4.68 ms | Loaded |
+2026-07-03 14:35:26,389 - Phase6_Testing - INFO - | Exp 2: Fine-Tuning | 2.234M | 8.75 MB | 4.56 ms | Loaded |
+2026-07-03 14:35:28,422 - Phase6_Testing - INFO - | Exp 3: Recomposition | 2.234M | 8.76 MB | 4.49 ms | Loaded |
+2026-07-03 14:35:30,490 - Phase6_Testing - INFO - | Exp 4: Few-Shot Metric DA | 2.234M | 8.75 MB | 4.66 ms | Loaded |
+2026-07-03 14:35:32,542 - Phase6_Testing - INFO - | Exp 5: MSUN | 2.234M | 8.75 MB | 4.43 ms | Loaded |
+2026-07-03 14:35:35,246 - Phase6_Testing - INFO - | Exp 6: CNN + MViT + WDA (Hybrid) | 10.110M | 38.80 MB | 5.76 ms | Loaded |
+2026-07-03 14:35:35,246 - Phase6_Testing - INFO - Phase 6 System Verification completed successfully!
+[2026-07-10T14:57:39+0530] STATUS UPDATE: Phase 6 updated to COMPLETED

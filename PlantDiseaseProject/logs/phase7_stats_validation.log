@@ -1,0 +1,23 @@
+2026-07-03 15:08:23,140 - Phase7_Stats - INFO - ============================================================
+2026-07-03 15:08:23,140 - Phase7_Stats - INFO - Initializing Phase 7 Statistical Validation & Visualization Reporting...
+2026-07-03 15:08:23,154 - Phase7_Stats - INFO - Using device: mps
+2026-07-03 15:08:23,167 - Phase7_Stats - INFO - Target classes loaded: ['Corn_Common_Rust', 'Corn_Leaf_Blight', 'Potato_Early_Blight', 'Potato_Late_Blight', 'Tomato_Early_Blight', 'Tomato_Healthy', 'Tomato_Late_Blight', 'Tomato_Septoria_Spot']
+2026-07-03 15:08:23,167 - Phase7_Stats - INFO - Loading baseline model for inference...
+2026-07-03 15:08:30,223 - Phase7_Stats - INFO - Loading MSUN model for inference...
+2026-07-03 15:08:37,507 - Phase7_Stats - INFO - Generated and saved confusion matrices to results/confusion_matrices/
+2026-07-03 15:09:30,996 - Phase7_Stats - INFO - ============================================================
+2026-07-03 15:09:30,996 - Phase7_Stats - INFO - Initializing Phase 7 Statistical Validation & Visualization Reporting...
+2026-07-03 15:09:31,009 - Phase7_Stats - INFO - Using device: mps
+2026-07-03 15:09:31,022 - Phase7_Stats - INFO - Target classes loaded: ['Corn_Common_Rust', 'Corn_Leaf_Blight', 'Potato_Early_Blight', 'Potato_Late_Blight', 'Tomato_Early_Blight', 'Tomato_Healthy', 'Tomato_Late_Blight', 'Tomato_Septoria_Spot']
+2026-07-03 15:09:31,022 - Phase7_Stats - INFO - Loading baseline model for inference...
+2026-07-03 15:09:37,994 - Phase7_Stats - INFO - Loading MSUN model for inference...
+2026-07-03 15:09:45,240 - Phase7_Stats - INFO - Generated and saved confusion matrices to results/confusion_matrices/
+2026-07-03 15:09:45,522 - Phase7_Stats - INFO - Generated and saved ROC curves to results/roc_curves/
+2026-07-03 15:09:45,522 - Phase7_Stats - INFO - Performing paired t-test over sample binary correctness...
+2026-07-03 15:09:45,524 - Phase7_Stats - INFO - T-statistic: -14.700824 | p-value: 6.472609e-44
+2026-07-03 15:09:45,524 - Phase7_Stats - INFO - Statistical Significance (p < 0.05)? Yes
+2026-07-03 15:09:45,628 - Phase7_Stats - INFO - Saved performance comparative bar chart to /Users/diva/Downloads/Research/PlantDiseaseProject/results/metrics/accuracy_comparison.png
+2026-07-03 15:09:45,628 - Phase7_Stats - INFO - Saved evaluation matrix markdown summary to /Users/diva/Downloads/Research/PlantDiseaseProject/results/comparison_tables/summary_table.md
+2026-07-03 15:09:45,628 - Phase7_Stats - INFO - Phase 7 Statistical Validation completed successfully!
+[2026-07-03T15:13:39+0530] STATUS UPDATE: Phase 7 updated to COMPLETED
+[2026-07-03T15:13:48+0530] STATUS UPDATE: Phase 7 updated to COMPLETED

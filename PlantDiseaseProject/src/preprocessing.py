@@ -24,6 +24,7 @@ def get_transforms():
         transforms.RandomRotation(20),
         transforms.RandomHorizontalFlip(),
         transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
+        transforms.GaussianBlur(kernel_size=(5, 9), sigma=(0.1, 2.0)),
         transforms.ToTensor(),
         transforms.Normalize(mean=mean, std=std)
     ])

@@ -1,0 +1,54 @@
+2026-07-03 13:07:05,965 - DomainShiftEval - INFO - Initializing baseline model evaluation for domain shift quantification...
+2026-07-03 13:07:05,965 - DomainShiftEval - INFO - Model path: PlantDiseaseProject/models/baseline/baseline_model.pth
+2026-07-03 13:07:05,965 - DomainShiftEval - INFO - Batch size: 32
+2026-07-03 13:07:06,023 - DomainShiftEval - INFO - Using device: mps
+2026-07-03 13:07:06,166 - DomainShiftEval - INFO - Successfully loaded model checkpoint from PlantDiseaseProject/models/baseline/baseline_model.pth
+2026-07-03 13:07:06,219 - DomainShiftEval - INFO - Loading datasets from PV: /Users/diva/Downloads/Research/PlantDiseaseProject/datasets/PlantVillage, PD: /Users/diva/Downloads/Research/PlantDiseaseProject/datasets/PlantDoc
+2026-07-03 13:07:06,231 - DomainShiftEval - INFO - Evaluating on Source Domain (PlantVillage test)...
+2026-07-03 13:07:10,674 - DomainShiftEval - INFO - 
+Source Domain (PlantVillage) Classification Report:
+2026-07-03 13:07:10,676 - DomainShiftEval - INFO -                       precision    recall  f1-score   support
+
+    Corn_Common_Rust       1.00      1.00      1.00       180
+    Corn_Leaf_Blight       1.00      0.99      1.00       149
+ Potato_Early_Blight       0.98      0.99      0.99       150
+  Potato_Late_Blight       1.00      0.88      0.94       150
+ Tomato_Early_Blight       0.93      0.92      0.93       150
+      Tomato_Healthy       1.00      1.00      1.00       240
+  Tomato_Late_Blight       0.92      1.00      0.96       287
+Tomato_Septoria_Spot       0.97      0.95      0.96       267
+
+            accuracy                           0.97      1573
+           macro avg       0.98      0.97      0.97      1573
+        weighted avg       0.97      0.97      0.97      1573
+
+2026-07-03 13:07:10,676 - DomainShiftEval - INFO - Source average latency: 2.82 ms/image
+2026-07-03 13:07:10,676 - DomainShiftEval - INFO - Evaluating on Target Domain (PlantDoc test)...
+2026-07-03 13:07:17,938 - DomainShiftEval - INFO - 
+Target Domain (PlantDoc) Classification Report:
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO -                       precision    recall  f1-score   support
+
+    Corn_Common_Rust       0.75      0.03      0.06        94
+    Corn_Leaf_Blight       0.54      0.60      0.57       156
+ Potato_Early_Blight       0.70      0.12      0.20       137
+  Potato_Late_Blight       0.22      0.01      0.02       167
+ Tomato_Early_Blight       0.19      0.42      0.27        71
+      Tomato_Healthy       0.00      0.00      0.00        42
+  Tomato_Late_Blight       0.17      0.90      0.28        89
+Tomato_Septoria_Spot       0.56      0.17      0.27       126
+
+            accuracy                           0.28       882
+           macro avg       0.39      0.28      0.21       882
+        weighted avg       0.44      0.28      0.23       882
+
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO - Target average latency: 8.23 ms/image
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO - ============================================================
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO - DOMAIN SHIFT QUANTIFICATION RESULTS:
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO -   Source Domain (Lab) Accuracy: 97.08%
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO -   Target Domain (Field) Accuracy: 27.89%
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO -   Calculated Domain Shift: 69.18% (Accuracy Drop)
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO -   Source Latency: 2.82 ms/image
+2026-07-03 13:07:17,940 - DomainShiftEval - INFO -   Target Latency: 8.23 ms/image
+2026-07-03 13:07:17,941 - DomainShiftEval - INFO - ============================================================
+2026-07-03 13:07:17,941 - DomainShiftEval - INFO - Evaluation completed successfully!
+[2026-07-03T13:07:32+0530] STATUS UPDATE: Phase 4 updated to COMPLETED

@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Domain Adaptation Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Modern Premium Vanilla CSS System */
+        :root {
+            --bg-color: #080b11;
+            --panel-bg: rgba(17, 24, 39, 0.7);
+            --panel-border: rgba(255, 255, 255, 0.07);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-primary: #3b82f6; /* Indigo */
+            --accent-primary-glow: rgba(59, 130, 246, 0.3);
+            --accent-secondary: #0d9488; /* Teal */
+            --accent-secondary-glow: rgba(13, 148, 136, 0.3);
+            --accent-highlight: #a855f7; /* Purple */
+            --accent-highlight-glow: rgba(168, 85, 247, 0.3);
+            --success: #10b981;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(13, 148, 136, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4, .font-outfit {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Layout Grid */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        header {
+            display: flex;
+            align-content: center;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--panel-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .header-title-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px var(--accent-primary-glow));
+        }
+
+        .header-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #ffffff, #d1d5db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .stats-badge {
+            background: rgba(13, 148, 136, 0.1);
+            border: 1px solid rgba(13, 148, 136, 0.2);
+            color: #2dd4bf;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 0 15px rgba(13, 148, 136, 0.05);
+        }
+
+        /* Main Grid system */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glassmorphism Panel style */
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: fit-content;
+        }
+
+        .panel-heading {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .panel-heading i {
+            color: var(--accent-primary);
+            text-shadow: 0 0 10px var(--accent-primary-glow);
+        }
+
+        /* Custom Dropdowns */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        select {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--panel-border);
+            border-radius: 0.75rem;
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        select:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary-glow);
+        }
+
+        /* Model Meta Card */
+        .model-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--panel-border);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            transition: all var(--transition-speed);
+            margin-top: 0.5rem;
+        }
+
+        .model-card.active {
+            border-color: rgba(13, 148, 136, 0.4);
+            background: rgba(13, 148, 136, 0.02);
+        }
+
+        .model-card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .model-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .model-meta-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 0.75rem;
+        }
+
+        .meta-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .meta-stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .meta-stat-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .meta-stat-value.acc {
+            color: #2dd4bf;
+        }
+
+        /* Drag & Drop File Zone */
+        .upload-zone {
+            border: 2px dashed var(--panel-border);
+            border-radius: 1rem;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            background: rgba(255, 255, 255, 0.01);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(59, 130, 246, 0.02);
+            box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--text-secondary);
+            transition: transform var(--transition-speed);
+        }
+
+        .upload-zone:hover .upload-icon {
+            transform: translateY(-5px);
+            color: var(--accent-primary);
+        }
+
+        .upload-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .upload-subtext {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* Buttons */
+        .btn-predict {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            border: none;
+            border-radius: 0.75rem;
+            color: #ffffff;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+            filter: brightness(1.1);
+        }
+
+        .btn-predict:active {
+            transform: translateY(0);
+        }
+
+        .btn-predict:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Results Section Styling */
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .results-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .results-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Prediction Banner */
+        .prediction-banner {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), rgba(13, 148, 136, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .prediction-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .pred-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .pred-class {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .pred-confidence {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2dd4bf;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.25rem;
+        }
+
+        .pred-confidence span {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Interactive Split Layout for Images */
+        .image-visual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .image-visual-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .visual-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .visual-box-header {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .visual-box-header i {
+            color: var(--accent-primary);
+        }
+
+        .img-wrapper {
+            background: #0d1117;
+            border: 1px solid var(--panel-border);
+            border-radius: 1rem;
+            overflow: hidden;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-speed);
+        }
+
+        .img-wrapper img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Class confidences list */
+        .confidence-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .confidence-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .confidence-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .class-label-name {
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .class-label-name.winner {
+            font-weight: 700;
+            color: #2dd4bf;
+        }
+
+        .winner-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #2dd4bf;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #2dd4bf;
+        }
+
+        .bar-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 9999px;
+            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+            background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+        }
+
+        .confidence-row:nth-child(1) .bar-fill {
+            background: linear-gradient(90deg, #3b82f6, #0d9488);
+        }
+        .confidence-row:nth-child(2) .bar-fill {
+            background: linear-gradient(90deg, #6366f1, #3b82f6);
+        }
+        .confidence-row:nth-child(3) .bar-fill {
+            background: linear-gradient(90deg, #a855f7, #6366f1);
+        }
+        .confidence-row:not(:first-child) .winner-dot {
+            display: none;
+        }
+
+        /* Loading Spinner Overlay */
+        .loader-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 11, 17, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            z-index: 10;
+            border-radius: 1.25rem;
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-speed);
+        }
+
+        .loader-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(59, 130, 246, 0.1);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            filter: drop-shadow(0 0 10px var(--accent-primary));
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .welcome-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px dashed var(--panel-border);
+            border-radius: 1.25rem;
+            height: 100%;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-highlight));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.6;
+        }
+
+        /* Custom notifications */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(239, 68, 68, 0.9);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ffffff;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 100;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="header-title-area">
+                <i class="fa-solid fa-seedling logo-icon"></i>
+                <div>
+                    <h1 class="header-title">Plant Disease adaptation visualizer</h1>
+                    <p class="header-subtitle">Domain adaptation metrics & explainability map dashboard</p>
+                </div>
+            </div>
+            <div class="stats-badge">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>MPS Hardware Acceleration Active</span>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="main-grid">
+            <!-- Sidebar Controls Panel -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h2>Control Center</h2>
+                </div>
+
+                <!-- Model Selector -->
+                <div class="form-group">
+                    <label for="model-select">Select Adaptation Strategy</label>
+                    <select id="model-select">
+                        <!-- Populated by JavaScript -->
+                    </select>
+                </div>
+
+                <!-- Selected Model Metadata Card -->
+                <div class="model-card active" id="model-meta-card">
+                    <div class="model-card-title">
+                        <span id="meta-name">MSUN Model</span>
+                        <i class="fa-solid fa-circle-info" style="color: var(--accent-secondary);"></i>
+                    </div>
+                    <p class="model-desc" id="meta-desc">
+                        Loading strategy metadata...
+                    </p>
+                    <div class="model-meta-row">
+                        <div class="meta-stat">
+                            <span class="meta-stat-label">Target Domain Accuracy</span>
+                            <span class="meta-stat-value acc" id="meta-acc">56.01%</span>
+                        </div>
+                        <div class="meta-stat">
+                            <span class="meta-stat-label">Inference Latency</span>
+                            <span class="meta-stat-value" id="meta-latency">4.43 ms/img</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File Drop Zone -->
+                <div class="form-group" style="margin-top: 0.5rem;">
+                    <label>Upload Leaf Image</label>
+                    <div class="upload-zone" id="drop-zone">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <span class="upload-text">Drag and drop leaf image</span>
+                        <span class="upload-subtext">Supports PNG, JPG, JPEG up to 10MB</span>
+                        <input type="file" id="file-input" accept="image/*">
+                    </div>
+                </div>
+
+                <button class="btn-predict" id="btn-predict" disabled>
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Run adaptation Inference</span>
+                </button>
+            </div>
+
+            <!-- Visualization Content Area -->
+            <div style="position: relative; min-height: 500px;">
+                <!-- Loading overlay -->
+                <div class="loader-overlay" id="loader-overlay">
+                    <div class="spinner"></div>
+                    <h3 style="font-weight: 500;">Computing Grad-CAM Heatmap...</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Propagating gradients back to MobileNetV2 features</p>
+                </div>
+
+                <!-- Initial Welcome State -->
+                <div class="welcome-panel" id="welcome-panel">
+                    <i class="fa-solid fa-images welcome-icon"></i>
+                    <h2>Awaiting leaf image upload</h2>
+                    <p style="max-width: 400px; font-size: 0.9rem;">
+                        Select a model strategy on the left, upload a target field leaf image, and run inference to inspect prediction outputs and Grad-CAM activations.
+                    </p>
+                </div>
+
+                <!-- Output Dashboard Panel -->
+                <div class="results-container" id="results-container">
+                    <div class="results-card">
+                        <div class="panel-heading">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <h2>Inference & Explainability Output</h2>
+                        </div>
+
+                        <!-- Top banner prediction summary -->
+                        <div class="prediction-banner">
+                            <div class="prediction-info">
+                                <span class="pred-label">Classification Output</span>
+                                <span class="pred-class" id="result-class">Tomato_Septoria_Spot</span>
+                            </div>
+                            <div class="pred-confidence">
+                                <span id="result-conf">92.4%</span>
+                                <span>Confidence</span>
+                            </div>
+                        </div>
+
+                        <!-- Images container -->
+                        <div class="image-visual-grid">
+                            <div class="visual-box">
+                                <div class="visual-box-header">
+                                    <i class="fa-solid fa-image"></i>
+                                    <span>Target Field Input (224x224)</span>
+                                </div>
+                                <div class="img-wrapper">
+                                    <img id="img-original" src="" alt="Input leaf">
+                                </div>
+                            </div>
+                            <div class="visual-box">
+                                <div class="visual-box-header" style="color: #2dd4bf;">
+                                    <i class="fa-solid fa-eye" style="color: #2dd4bf;"></i>
+                                    <span>Grad-CAM Activation Map</span>
+                                </div>
+                                <div class="img-wrapper" style="border-color: rgba(13, 148, 136, 0.3);">
+                                    <img id="img-gradcam" src="" alt="GradCAM output">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Probability Distribution list -->
+                        <div style="margin-top: 1rem;">
+                            <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem;">Softmax Confidence Score Distribution</h3>
+                            <div class="confidence-list" id="class-scores-list">
+                                <!-- Populated dynamically by javascript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="toast-message">Error message details go here</span>
+    </div>
+
+    <script>
+        // Global variables
+        let selectedFile = null;
+        let modelsData = [];
+
+        // DOM elements
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const btnPredict = document.getElementById('btn-predict');
+        const modelSelect = document.getElementById('model-select');
+        const loaderOverlay = document.getElementById('loader-overlay');
+        const welcomePanel = document.getElementById('welcome-panel');
+        const resultsContainer = document.getElementById('results-container');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        // Model metadata labels
+        const metaName = document.getElementById('meta-name');
+        const metaDesc = document.getElementById('meta-desc');
+        const metaAcc = document.getElementById('meta-acc');
+        const metaLatency = document.getElementById('meta-latency');
+
+        // Output labels
+        const resultClass = document.getElementById('result-class');
+        const resultConf = document.getElementById('result-conf');
+        const imgOriginal = document.getElementById('img-original');
+        const imgGradcam = document.getElementById('img-gradcam');
+        const classScoresList = document.getElementById('class-scores-list');
+
+        // Initialize application
+        window.addEventListener('DOMContentLoaded', async () => {
+            await fetchModels();
+            setupDropzone();
+        });
+
+        // Fetch models from Flask API
+        async function fetchModels() {
+            try {
+                const res = await fetch('/api/models');
+                modelsData = await res.json();
+                
+                modelSelect.innerHTML = '';
+                modelsData.forEach(model => {
+                    const opt = document.createElement('option');
+                    opt.value = model.key;
+                    opt.textContent = model.name + (model.available ? '' : ' (Unavailable)');
+                    opt.disabled = !model.available;
+                    if (model.key === 'msun') {
+                        opt.selected = true;
+                    }
+                    modelSelect.appendChild(opt);
+                });
+
+                // Set initial active model card metadata
+                updateModelCard(modelSelect.value);
+            } catch (err) {
+                showToast("Failed to connect to the backend server. Make sure dashboard_app.py is running.");
+            }
+        }
+
+        // Change select listener
+        modelSelect.addEventListener('change', () => {
+            updateModelCard(modelSelect.value);
+        });
+
+        function updateModelCard(key) {
+            const meta = modelsData.find(m => m.key === key);
+            if (meta) {
+                metaName.textContent = meta.name;
+                metaDesc.textContent = meta.description;
+                metaAcc.textContent = meta.target_accuracy;
+                metaLatency.textContent = meta.latency;
+            }
+        }
+
+        // Dropzone handlers
+        function setupDropzone() {
+            dropZone.addEventListener('click', () => fileInput.click());
+            
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelect(e.target.files[0]);
+                }
+            });
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('dragover');
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('dragover');
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    handleFileSelect(e.dataTransfer.files[0]);
+                }
+            });
+        }
+
+        function handleFileSelect(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast("Please upload an image file (PNG, JPG, or JPEG).");
+                return;
+            }
+            selectedFile = file;
+            
+            // Render file upload preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                dropZone.innerHTML = `
+                    <div style="position:relative; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; gap:0.5rem;">
+                        <img src="${e.target.result}" style="max-height:110px; border-radius:0.5rem; object-fit:contain; box-shadow:0 4px 10px rgba(0,0,0,0.3);">
+                        <span class="upload-text" style="color:var(--success); font-size:0.85rem;"><i class="fa-solid fa-circle-check"></i> ${file.name} Loaded</span>
+                        <span class="upload-subtext" style="font-size:0.75rem;">Click or drag to replace</span>
+                    </div>
+                `;
+            };
+            reader.readAsDataURL(file);
+            btnPredict.disabled = false;
+        }
+
+        // Run prediction
+        btnPredict.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            // Show loading state
+            loaderOverlay.classList.add('active');
+            btnPredict.disabled = true;
+
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+            formData.append('model', modelSelect.value);
+
+            try {
+                const res = await fetch('/api/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await res.json();
+                
+                if (!res.ok) {
+                    throw new Error(data.error || "Prediction request failed.");
+                }
+
+                // Render output results
+                welcomePanel.style.display = 'none';
+                resultsContainer.classList.add('visible');
+
+                // Bind attributes
+                resultClass.textContent = data.prediction;
+                resultConf.textContent = (data.confidence * 100).toFixed(1) + "%";
+                imgOriginal.src = data.original_image;
+                imgGradcam.src = data.gradcam_image;
+
+                // Render scores bars list
+                classScoresList.innerHTML = '';
+                data.class_breakdown.forEach(item => {
+                    const pct = (item.confidence * 100).toFixed(1) + "%";
+                    const isWinner = item.class_name === data.prediction;
+                    
+                    const row = document.createElement('div');
+                    row.className = 'confidence-row';
+                    row.innerHTML = `
+                        <div class="confidence-labels">
+                            <span class="class-label-name ${isWinner ? 'winner' : ''}">
+                                <span class="winner-dot"></span>
+                                ${item.class_name}
+                            </span>
+                            <span class="class-label-value" style="font-weight:${isWinner ? '700' : '400'}; color:${isWinner ? '#2dd4bf' : 'var(--text-secondary)'}">${pct}</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: ${pct}"></div>
+                        </div>
+                    `;
+                    classScoresList.appendChild(row);
+                });
+
+                // Scroll visualization pane into view on mobile devices
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+
+            } catch (err) {
+                showToast(err.message || "An error occurred during prediction.");
+            } finally {
+                loaderOverlay.classList.remove('active');
+                btnPredict.disabled = false;
+            }
+        });
+
+        // Error helper
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.add('visible');
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -16,28 +16,38 @@ class GradCAM:
         self.gradients = None
         self.activations = None
         
-        # Register hooks
-        self.target_layer.register_forward_hook(self.save_activation)
-        self.target_layer.register_backward_hook(self.save_gradient)
+        # Register forward hook
+        self.hook = self.target_layer.register_forward_hook(self.save_activation)
+        
+    def remove_hooks(self):
+        """
+        Removes the forward hook from the target layer.
+        """
+        self.hook.remove()
         
     def save_activation(self, module, input, output):
         self.activations = output
-        
-    def save_gradient(self, module, grad_input, grad_output):
-        self.gradients = grad_output[0]
+        # Capture gradients directly from tensor during backward pass
+        def save_grad(grad):
+            self.gradients = grad
+        output.register_hook(save_grad)
         
     def generate_heatmap(self, input_tensor, class_idx=None):
         """
         Generates attention heatmap for a specific input image.
         """
         self.model.eval()
-        output = self.model(input_tensor)
         
-        if class_idx is None:
-            class_idx = torch.argmax(output, dim=1).item()
+        with torch.enable_grad():
+            # Enable requires_grad on the input tensor so intermediate activations track gradients
+            input_tensor = input_tensor.clone().detach().requires_grad_(True)
+            output = self.model(input_tensor)
             
-        self.model.zero_grad()
-        output[0, class_idx].backward()
+            if class_idx is None:
+                class_idx = torch.argmax(output, dim=1).item()
+                
+            self.model.zero_grad()
+            output[0, class_idx].backward()
         
         # Calculate Grad-CAM
         gradients = self.gradients.cpu().data.numpy()[0]

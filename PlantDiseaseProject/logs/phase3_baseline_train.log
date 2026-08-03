@@ -1,0 +1,30 @@
+2026-07-03 12:59:54,241 - BaselineTrain - INFO - Initializing baseline model training...
+2026-07-03 12:59:54,241 - BaselineTrain - INFO - Hyperparameters: Epochs=5, Batch Size=32, LR=0.001, Weight Decay=0.0001, Freeze Features=True
+2026-07-03 12:59:54,293 - BaselineTrain - INFO - Using device: mps
+2026-07-03 12:59:54,398 - BaselineTrain - INFO - Loading datasets from PV: /Users/diva/Downloads/Research/PlantDiseaseProject/datasets/PlantVillage, PD: /Users/diva/Downloads/Research/PlantDiseaseProject/datasets/PlantDoc
+2026-07-03 12:59:54,412 - BaselineTrain - INFO - Epoch 1/5
+2026-07-03 13:00:42,519 - BaselineTrain - INFO - Initializing baseline model training...
+2026-07-03 13:00:42,519 - BaselineTrain - INFO - Hyperparameters: Epochs=5, Batch Size=32, LR=0.001, Weight Decay=0.0001, Freeze Features=True
+2026-07-03 13:00:42,574 - BaselineTrain - INFO - Using device: mps
+2026-07-03 13:00:42,650 - BaselineTrain - INFO - Loading datasets from PV: /Users/diva/Downloads/Research/PlantDiseaseProject/datasets/PlantVillage, PD: /Users/diva/Downloads/Research/PlantDiseaseProject/datasets/PlantDoc
+2026-07-03 13:00:42,664 - BaselineTrain - INFO - Epoch 1/5
+2026-07-03 13:01:10,986 - BaselineTrain - INFO -   Train Loss: 0.5249 | Train Acc: 0.8551
+2026-07-03 13:01:10,986 - BaselineTrain - INFO -   Val Loss:   0.2113 | Val Acc:   0.9418
+2026-07-03 13:01:11,056 - BaselineTrain - INFO -   --> Saved new best model checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/baseline/baseline_model.pth with Val Acc: 0.9418
+2026-07-03 13:01:11,056 - BaselineTrain - INFO - Epoch 2/5
+2026-07-03 13:01:39,037 - BaselineTrain - INFO -   Train Loss: 0.2220 | Train Acc: 0.9330
+2026-07-03 13:01:39,037 - BaselineTrain - INFO -   Val Loss:   0.1619 | Val Acc:   0.9476
+2026-07-03 13:01:39,103 - BaselineTrain - INFO -   --> Saved new best model checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/baseline/baseline_model.pth with Val Acc: 0.9476
+2026-07-03 13:01:39,103 - BaselineTrain - INFO - Epoch 3/5
+2026-07-03 13:02:07,139 - BaselineTrain - INFO -   Train Loss: 0.1796 | Train Acc: 0.9454
+2026-07-03 13:02:07,139 - BaselineTrain - INFO -   Val Loss:   0.1334 | Val Acc:   0.9610
+2026-07-03 13:02:07,213 - BaselineTrain - INFO -   --> Saved new best model checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/baseline/baseline_model.pth with Val Acc: 0.9610
+2026-07-03 13:02:07,213 - BaselineTrain - INFO - Epoch 4/5
+2026-07-03 13:02:35,553 - BaselineTrain - INFO -   Train Loss: 0.1631 | Train Acc: 0.9454
+2026-07-03 13:02:35,554 - BaselineTrain - INFO -   Val Loss:   0.1177 | Val Acc:   0.9642
+2026-07-03 13:02:35,621 - BaselineTrain - INFO -   --> Saved new best model checkpoint to /Users/diva/Downloads/Research/PlantDiseaseProject/models/baseline/baseline_model.pth with Val Acc: 0.9642
+2026-07-03 13:02:35,621 - BaselineTrain - INFO - Epoch 5/5
+2026-07-03 13:03:03,882 - BaselineTrain - INFO -   Train Loss: 0.1483 | Train Acc: 0.9509
+2026-07-03 13:03:03,882 - BaselineTrain - INFO -   Val Loss:   0.1112 | Val Acc:   0.9623
+2026-07-03 13:03:03,882 - BaselineTrain - INFO - Training completed successfully!
+[2026-07-03T13:03:13+0530] STATUS UPDATE: Phase 3 updated to COMPLETED
